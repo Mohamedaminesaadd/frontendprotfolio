@@ -1,89 +1,68 @@
-<section class="projects-section">
+<div class="section projects">
 
-  <div class="section-header">
-    <p class="section-eyebrow"><span class="step active">3</span> Projects</p>
-    <h2 class="section-title">What I build</h2>
-    <p class="section-description">
-      What I've shipped, and what I'm learning.
+  <header class="section-head" appReveal>
+    <p class="eyebrow">Projects</p>
+    <h2 class="section-title">Things I've built.</h2>
+    <p class="section-lead">
+      Security systems, AI and distributed platforms — most of them with a recorded demo you can watch here.
     </p>
-  </div>
+  </header>
 
 
-  <!-- ==========================================
-       FLAGSHIP PROJECT
-  =========================================== -->
-
-  <div class="project-group" aria-labelledby="group-flagship">
-    <div class="group-heading">
-      <h3 id="group-flagship">Flagship Project</h3>
+  <!-- FLAGSHIP -->
+  @for (project of flagship; track project.id) {
+    <div class="feature" appReveal>
+      <app-project-cart [project]="project" variant="wide" (play)="openDemo(project)"></app-project-cart>
     </div>
+  }
 
-    <div class="projects-grid single">
-      @for (project of flagship; track project.id) {
-        <app-project-cart [project]="project" variant="wide"></app-project-cart>
+
+  <!-- FEATURED -->
+  <section class="group" aria-labelledby="group-featured">
+    <h3 class="group-title" id="group-featured" appReveal>Featured. <span>Watch them run.</span></h3>
+
+    <div class="grid grid-3">
+      @for (project of withDemo; track project.id; let i = $index) {
+        <app-project-cart [project]="project" variant="large" (play)="openDemo(project)" [appReveal]="i * 80"></app-project-cart>
       }
     </div>
-  </div>
+
+    @if (withoutDemo.length) {
+      <div class="grid grid-2">
+        @for (project of withoutDemo; track project.id; let i = $index) {
+          <app-project-cart [project]="project" variant="large" [appReveal]="i * 80"></app-project-cart>
+        }
+      </div>
+    }
+  </section>
 
 
-  <!-- ==========================================
-       FEATURED PROJECTS
-  =========================================== -->
-
-  <div class="project-group" aria-labelledby="group-featured">
-    <div class="group-heading">
-      <h3 id="group-featured">Featured Projects</h3>
-    </div>
-
-    <div class="projects-grid featured">
-      @for (project of featured; track project.id) {
-        <app-project-cart
-          [project]="project"
-          variant="large"
-          [class.span-2]="!!project.video"
-        ></app-project-cart>
+  <!-- OTHER -->
+  <section class="group" aria-labelledby="group-other">
+    <h3 class="group-title" id="group-other" appReveal>More projects. <span>Smaller, complete builds.</span></h3>
+    <div class="grid grid-3">
+      @for (project of other; track project.id; let i = $index) {
+        <app-project-cart [project]="project" variant="compact" [appReveal]="i * 60"></app-project-cart>
       }
     </div>
-  </div>
+  </section>
 
 
-  <!-- ==========================================
-       OTHER TECHNICAL PROJECTS
-  =========================================== -->
-
-  <div class="project-group" aria-labelledby="group-other">
-    <div class="group-heading">
-      <h3 id="group-other">Other Technical Projects</h3>
-    </div>
-
-    <div class="projects-grid three">
-      @for (project of other; track project.id) {
-        <app-project-cart [project]="project" variant="compact"></app-project-cart>
+  <!-- LEARNING -->
+  <section class="group" aria-labelledby="group-learning">
+    <h3 class="group-title" id="group-learning" appReveal>Research &amp; learning. <span>Labs and notebooks.</span></h3>
+    <div class="grid grid-4">
+      @for (project of learning; track project.id; let i = $index) {
+        <app-project-cart [project]="project" variant="compact" [appReveal]="i * 60"></app-project-cart>
       }
     </div>
-  </div>
-
-
-  <!-- ==========================================
-       RESEARCH & LEARNING
-  =========================================== -->
-
-  <div class="project-group" aria-labelledby="group-learning">
-    <div class="group-heading">
-      <h3 id="group-learning">Research &amp; Learning</h3>
-    </div>
-
-    <div class="projects-grid two">
-      @for (project of learning; track project.id) {
-        <app-project-cart [project]="project" variant="compact"></app-project-cart>
-      }
-    </div>
-  </div>
+  </section>
 
 
   <p class="projects-more">
-    More on
-    <a href="https://github.com/Mohamedaminesaadd" target="_blank" rel="noopener noreferrer">github.com/Mohamedaminesaadd ↗</a>
+    <a class="link-chevron" href="https://github.com/Mohamedaminesaadd" target="_blank" rel="noopener noreferrer">More on GitHub</a>
   </p>
 
-</section>
+  <app-demo-dialog></app-demo-dialog>
+
+</div>

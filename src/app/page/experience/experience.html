@@ -1,0 +1,107 @@
+<div class="section experience">
+
+  <header class="section-head" appReveal>
+    <p class="eyebrow">Experience &amp; Education</p>
+    <h2 class="section-title">The journey so far.</h2>
+    <p class="section-lead">From preparatory classes to an internship project and security systems with recorded demos.</p>
+  </header>
+
+
+  <div class="journey">
+
+    <!-- ===================== TIMELINE ===================== -->
+    <div class="journey-main">
+
+      <ng-template #timeline let-items>
+        <ol class="timeline card">
+          @for (item of items; track item.title) {
+            <li class="t-item">
+              <span [class]="'app-icon t-icon tone-' + item.tone"><app-glyph [name]="item.icon"></app-glyph></span>
+              <div class="t-body">
+                <p class="t-when">{{ item.when }}</p>
+                <h4 class="t-title">{{ item.title }}</h4>
+                @if (item.place) {
+                  <p class="t-place">{{ item.place }}</p>
+                }
+                <p class="t-text">{{ item.text }}</p>
+                @if (item.link; as link) {
+                  @if (link.route) {
+                    <a class="link-chevron t-link" [routerLink]="link.route">{{ link.label }}</a>
+                  } @else {
+                    <a class="link-chevron t-link" [href]="link.url" target="_blank" rel="noopener noreferrer">{{ link.label }}</a>
+                  }
+                }
+              </div>
+            </li>
+          }
+        </ol>
+      </ng-template>
+
+      <section class="group" appReveal aria-labelledby="journey-experience">
+        <h3 class="group-label" id="journey-experience">Experience</h3>
+        <ng-container [ngTemplateOutlet]="timeline" [ngTemplateOutletContext]="{ $implicit: experience }"></ng-container>
+      </section>
+
+      <section class="group" appReveal aria-labelledby="journey-education">
+        <h3 class="group-label" id="journey-education">Education</h3>
+        <ng-container [ngTemplateOutlet]="timeline" [ngTemplateOutletContext]="{ $implicit: education }"></ng-container>
+      </section>
+
+    </div>
+
+
+    <!-- ===================== CERTIFICATIONS ===================== -->
+    <aside class="journey-side">
+
+      <section class="group" appReveal="80" aria-labelledby="journey-certs" id="certifications">
+        <h3 class="group-label" id="journey-certs">Certifications</h3>
+        <ul class="settings-list card">
+          @for (cert of certificates; track cert.title) {
+            <li>
+              @if (cert.verifyUrl) {
+                <a
+                  class="settings-row"
+                  [href]="cert.verifyUrl"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  [attr.aria-label]="cert.title + (cert.issuer ? ', ' + cert.issuer : '') + ' — open the verification page'"
+                >
+                  <span [class]="'app-icon tone-' + cert.tone"><iconify-icon [attr.icon]="cert.icon"></iconify-icon></span>
+                  <span class="settings-text">
+                    <span class="settings-title">{{ cert.title }}</span>
+                    <span class="settings-sub">{{ cert.issuer ? cert.issuer + ' · ' : '' }}{{ cert.platform }}</span>
+                  </span>
+                  <span class="settings-trail">Verify <span class="chevron"></span></span>
+                </a>
+              } @else {
+                <div class="settings-row">
+                  <span [class]="'app-icon tone-' + cert.tone"><iconify-icon [attr.icon]="cert.icon"></iconify-icon></span>
+                  <span class="settings-text">
+                    <span class="settings-title">{{ cert.title }}</span>
+                    <span class="settings-sub">{{ cert.issuer ? cert.issuer + ' · ' : '' }}{{ cert.platform }}{{ cert.date ? ' · ' + cert.date : '' }}</span>
+                  </span>
+                  @if (cert.credentialId) {
+                    <span class="settings-trail cert-id"><span class="sr-only">Certificate ID</span><span aria-hidden="true">ID</span> {{ cert.credentialId }}</span>
+                  }
+                </div>
+              }
+            </li>
+          }
+        </ul>
+        <p class="group-note">Coursera certificates open their official verification page.</p>
+      </section>
+
+      <section class="card now" appReveal="140" aria-labelledby="journey-now">
+        <span class="app-icon tone-green"><app-glyph name="flag"></app-glyph></span>
+        <div>
+          <h3 class="now-title" id="journey-now">Next step</h3>
+
+          <a class="link-chevron" routerLink="/contact">Contact me</a>
+        </div>
+      </section>
+
+    </aside>
+
+  </div>
+
+</div>

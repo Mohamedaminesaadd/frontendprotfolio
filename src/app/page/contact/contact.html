@@ -1,120 +1,86 @@
-<section class="contact-section">
+<div class="section contact">
 
-  <div class="section-header">
-    <p class="section-eyebrow"><span class="step active">5</span> Contact</p>
-    <h2 class="section-title">Let's talk</h2>
-    <p class="section-description">
-      Have an internship opportunity, a project or a question? Write to me directly.
+  <header class="section-head" appReveal>
+    <p class="eyebrow">Contact</p>
+    <h2 class="section-title">Let's talk.</h2>
+    <p class="section-lead">
+      Have an internship opportunity, a project or a question? I'd be glad to hear from you.
     </p>
-  </div>
+  </header>
 
 
-  <div class="contact-container">
+  <div class="contact-grid">
 
-    <!-- =========================================
-         CONTACT DETAILS
-    ========================================== -->
-
-    <article class="contact-info card">
-
-      <header class="card-head">
-        <h3 class="fs-title">Get in touch</h3>
-        <p class="fs-subtitle">I usually reply within a few days</p>
-      </header>
-
-      <ul class="contact-list">
-        <li>
-          <span class="contact-icon tone-blue" aria-hidden="true"><iconify-icon icon="mdi:email-outline"></iconify-icon></span>
-          <span class="contact-text">
-            <span class="info-label">Email</span>
-            <a class="info-value" [href]="'mailto:' + email">{{ email }}</a>
-          </span>
-        </li>
-        <li>
-          <span class="contact-icon tone-navy" aria-hidden="true"><iconify-icon icon="mdi:github"></iconify-icon></span>
-          <span class="contact-text">
-            <span class="info-label">GitHub</span>
-            <a class="info-value" href="https://github.com/Mohamedaminesaadd" target="_blank" rel="noopener noreferrer">github.com/Mohamedaminesaadd</a>
-          </span>
-        </li>
-        <li>
-          <span class="contact-icon tone-purple" aria-hidden="true"><iconify-icon icon="mdi:linkedin"></iconify-icon></span>
-          <span class="contact-text">
-            <span class="info-label">LinkedIn</span>
-            <a class="info-value" href="https://www.linkedin.com/in/mohamed-amine-50956b296/" target="_blank" rel="noopener noreferrer">linkedin.com/in/mohamed-amine-50956b296</a>
-          </span>
-        </li>
-        <li>
-          <span class="contact-icon tone-sky" aria-hidden="true"><iconify-icon icon="simple-icons:huggingface"></iconify-icon></span>
-          <span class="contact-text">
-            <span class="info-label">Hugging Face</span>
-            <a class="info-value" href="https://huggingface.co/moahmedamine" target="_blank" rel="noopener noreferrer">huggingface.co/moahmedamine</a>
-          </span>
-        </li>
+    <!-- ===================== CHANNELS ===================== -->
+    <div class="contact-side" appReveal>
+      <h3 class="group-label">Get in touch</h3>
+      <ul class="settings-list card">
+        @for (channel of channels; track channel.label) {
+          <li>
+            <a
+              class="settings-row"
+              [href]="channel.url"
+              [attr.target]="channel.url.startsWith('mailto') ? null : '_blank'"
+              rel="noopener noreferrer"
+            >
+              <span [class]="'app-icon tone-' + channel.tone"><iconify-icon [attr.icon]="channel.icon" aria-hidden="true"></iconify-icon></span>
+              <span class="settings-text">
+                <span class="settings-title">{{ channel.label }}</span>
+                <span class="settings-sub">{{ channel.value }}</span>
+              </span>
+              <span class="chevron" aria-hidden="true"></span>
+            </a>
+          </li>
+        }
       </ul>
 
-    </article>
-
-
-    <!-- =========================================
-         MESSAGE FORM — reference form style
-    ========================================== -->
-
-    <article class="contact-form-card card">
-
-      <header class="card-head">
-        <h3 class="fs-title">Send a message</h3>
-        <p class="fs-subtitle">Opens your email app with the message ready to send</p>
-      </header>
-
-      <form (ngSubmit)="sendMessage()" #contactForm="ngForm">
-
-        <label class="sr-only" for="name">Your name</label>
-        <input
-          id="name"
-          name="name"
-          type="text"
-          [(ngModel)]="contact.name"
-          placeholder="Your name"
-          autocomplete="name"
-          required
-        />
-
-        <label class="sr-only" for="email">Your email</label>
-        <input
-          id="email"
-          name="email"
-          type="email"
-          [(ngModel)]="contact.email"
-          placeholder="Your email"
-          autocomplete="email"
-          required
-          email
-        />
-
-        <label class="sr-only" for="message">Your message</label>
-        <textarea
-          id="message"
-          name="message"
-          [(ngModel)]="contact.message"
-          placeholder="Your message"
-          rows="5"
-          required
-        ></textarea>
-
-        <button
-          type="submit"
-          class="btn btn-primary submit-button"
-          [disabled]="contactForm.invalid"
+      <div class="contact-ctas">
+        <a class="btn btn-primary btn-lg" [href]="'mailto:' + email">
+          <app-glyph name="contact"></app-glyph>
+          Email me
+        </a>
+        <a
+          class="btn btn-tinted btn-lg"
+          href="files/Mohamed-Amine-Saad-CV.pdf"
+          download="Mohamed-Amine-Saad-CV.pdf"
+          type="application/pdf"
         >
-          Send
-        </button>
+          <app-glyph name="download"></app-glyph>
+          Download CV
+        </a>
+      </div>
+    </div>
 
-      </form>
 
-    </article>
+    <!-- ===================== MESSAGE (opens the mail app) ===================== -->
+    <form class="contact-form card" (ngSubmit)="sendMessage()" #contactForm="ngForm" appReveal="80">
+
+      <div class="form-head">
+        <h3 class="form-title">Send a message</h3>
+        <p class="form-note">Opens your email app with the message ready to send.</p>
+      </div>
+
+      <div class="field-group">
+        <label class="field">
+          <span class="field-label">Name</span>
+          <input id="name" name="name" type="text" [(ngModel)]="contact.name" placeholder="Your name" autocomplete="name" required />
+        </label>
+        <label class="field">
+          <span class="field-label">Email</span>
+          <input id="email" name="email" type="email" [(ngModel)]="contact.email" placeholder="you@example.com" autocomplete="email" required email />
+        </label>
+        <label class="field field-message">
+          <span class="field-label">Message</span>
+          <textarea id="message" name="message" [(ngModel)]="contact.message" placeholder="Hello Amine…" rows="5" required></textarea>
+        </label>
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-lg submit-button" [disabled]="contactForm.invalid">
+        Send message
+      </button>
+
+    </form>
 
   </div>
 
-
-</section>
+</div>

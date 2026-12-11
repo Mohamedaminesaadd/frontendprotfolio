@@ -4,7 +4,7 @@ import { Portfolio } from './page/portfolio/portfolio';
 import { ChatPage } from './page/chat-page/chat-page';
 
 /*
- * The section URLs (/about, /projects, ...) are children of ONE Portfolio
+ * The section URLs (/about, /projects, /experience, ...) are children of ONE Portfolio
  * route, so moving between sections keeps the page alive — including the
  * homepage chat conversation. Portfolio scrolls to the matching section.
  */
@@ -16,6 +16,7 @@ export const routes: Routes = [
       { path: '', children: [] },
       { path: 'about', children: [] },
       { path: 'projects', children: [] },
+      { path: 'experience', children: [] },
       { path: 'skills', children: [] },
       { path: 'contact', children: [] }
     ]

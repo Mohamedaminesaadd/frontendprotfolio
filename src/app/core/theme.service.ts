@@ -6,8 +6,8 @@ export type Theme = 'dark' | 'light';
 const STORAGE_KEY = 'theme';
 
 const THEME_COLOR: Record<Theme, string> = {
-  dark: '#090a0f',
-  light: '#f3f6fa'
+  dark: '#000000',
+  light: '#f5f5f7'
 };
 
 /**
@@ -26,7 +26,7 @@ export class ThemeService {
   private readonly document = inject(DOCUMENT);
   private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
 
-  readonly theme = signal<Theme>('dark');
+  readonly theme = signal<Theme>('light');
 
   constructor() {
     if (!this.isBrowser) {
@@ -34,15 +34,15 @@ export class ThemeService {
     }
 
     const root = this.document.documentElement;
-    const current: Theme = root.dataset['theme'] === 'light' ? 'light' : 'dark';
+    const current: Theme = root.dataset['theme'] === 'dark' ? 'dark' : 'light';
     this.theme.set(current);
 
     // Follow the OS setting until the visitor makes an explicit choice.
     window
-      .matchMedia('(prefers-color-scheme: light)')
+      .matchMedia('(prefers-color-scheme: dark)')
       .addEventListener('change', (event) => {
         if (!this.savedTheme()) {
-          this.apply(event.matches ? 'light' : 'dark');
+          this.apply(event.matches ? 'dark' : 'light');
         }
       });
   }

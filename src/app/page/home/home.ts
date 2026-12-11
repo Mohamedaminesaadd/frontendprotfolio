@@ -1,16 +1,18 @@
-import { Component } from '@angular/core';
+import { Component, CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
+import { RouterLink } from '@angular/router';
 
-import { Terminal } from '../../shared/terminal/terminal';
-import { HeroVisualCard } from '../../shared/hero-visual-card/hero-visual-card';
+import { Chat } from '../../shared/chat/chat';
 
+/**
+ * Hero: who I am (photo, availability, name, focus, calls to action)
+ * next to the live AI assistant — the same chat as /chat, embedded.
+ */
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [
-    Terminal,
-    HeroVisualCard,
-  ],
+  imports: [RouterLink, Chat],
+  schemas: [CUSTOM_ELEMENTS_SCHEMA],
   templateUrl: './home.html',
-  styleUrl: './home.css',
+  styleUrl: './home.css'
 })
 export class Home {}

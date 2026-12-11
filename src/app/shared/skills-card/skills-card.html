@@ -1,17 +1,18 @@
-<article [class]="'skill-category card tone-' + tone">
+<article [class]="'skill-category card card-hover tone-' + tone">
 
   <header class="category-header">
-    <span class="folder-icon" aria-hidden="true">
-      <iconify-icon [attr.icon]="categoryIcon"></iconify-icon>
-    </span>
-    <h3 class="fs-title category-name">{{ categoryName }}</h3>
+    <span class="app-icon"><iconify-icon [attr.icon]="categoryIcon" aria-hidden="true"></iconify-icon></span>
+    <div class="category-titles">
+      <h3 class="category-name">{{ categoryName }}</h3>
+      <p class="category-count">{{ skills.length }} technologies</p>
+    </div>
   </header>
 
   <ul class="skill-items">
     @for (skill of skills; track skill.name) {
       <li class="skill-item">
         <iconify-icon class="skill-icon" [attr.icon]="skill.icon" aria-hidden="true"></iconify-icon>
-        <span class="skill-name">{{ skill.name }}</span>
+        <span>{{ skill.name }}</span>
       </li>
     }
   </ul>

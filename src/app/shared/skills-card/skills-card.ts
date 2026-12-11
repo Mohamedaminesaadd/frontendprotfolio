@@ -31,7 +31,7 @@ export class SkillsCard {
   @Input()
   usedIn: string[] = [];
 
-  /** Color tone of the card (emerald, indigo, sky, amber, rose, violet). */
+  /** Tone of the icon tile (blue, sky, purple, navy, green). */
   @Input()
-  tone = 'emerald';
+  tone = 'blue';
 }

@@ -3,35 +3,111 @@
   height: 100%;
 }
 
-
 /* =========================================================
-   CARD — white "fieldset"
+   CARD
 ========================================================= */
 
 .project-card {
   height: 100%;
-
   display: flex;
   flex-direction: column;
-
-  padding: 24px;
-
-  transition:
-    box-shadow 0.25s ease,
-    transform 0.25s ease;
+  overflow: hidden;
+  border-radius: var(--radius-xl);
 }
 
-.project-card:hover {
-  box-shadow: var(--shadow-lift);
-  transform: translateY(-2px);
-}
-
-.project-main {
+.project-body {
   flex: 1;
   min-width: 0;
-
   display: flex;
   flex-direction: column;
+  padding: 24px 24px 22px;
+}
+
+
+/* =========================================================
+   MEDIA — demo poster with a glass play button
+========================================================= */
+
+.media {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  background: var(--fill);
+  cursor: pointer;
+}
+
+.media-poster {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  transition: transform 0.8s var(--ease-out);
+}
+
+/* Soft darkening so the play button always reads */
+.media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0) 60%);
+  transition: opacity 0.4s ease;
+}
+
+.media-play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  margin: -32px 0 0 -32px;
+  border-radius: 50%;
+  color: var(--label);
+  font-size: 1.5rem;
+  transition: transform 0.5s var(--ease-out);
+}
+
+.media-play app-glyph {
+  position: relative;
+  z-index: 1;
+  margin-left: 3px;
+}
+
+.media-duration {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  z-index: 1;
+  padding: 3px 8px;
+  border-radius: var(--radius-pill);
+  background: rgba(0, 0, 0, 0.55);
+  color: #ffffff;
+  font-size: 0.75rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+@media (hover: hover) {
+  .project-card:hover .media-poster {
+    transform: scale(1.035);
+  }
+
+  .media:hover .media-play {
+    transform: scale(1.08);
+  }
+}
+
+.media:focus-visible {
+  outline-offset: -4px;
 }
 
 
@@ -41,22 +117,12 @@
 
 .project-head {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 14px;
 }
 
 .project-icon {
-  display: grid;
-  place-items: center;
-
-  width: 44px;
-  height: 44px;
-  flex: 0 0 44px;
-
-  border-radius: var(--radius-sm);
-  background: var(--tone-soft);
-  color: var(--tone-text);
-  font-size: 1.35rem;
+  --size: 48px;
 }
 
 .project-titles {
@@ -65,24 +131,21 @@
 }
 
 .project-title {
-  margin: 0;
-
-  color: var(--navy);
-  font-size: 1.08rem;
-  font-weight: 700;
-  line-height: 1.3;
+  font-size: 1.1875rem;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
 }
 
 .project-context {
-  margin: 2px 0 0;
-
-  color: var(--text-3);
-  font-size: 0.74rem;
-  font-weight: 500;
+  margin-top: 2px;
+  color: var(--label-2);
+  font-size: 0.8125rem;
+  line-height: 1.35;
 }
 
-.project-head .status-badge {
-  align-self: flex-start;
+.project-titles .badge {
+  margin-top: 8px;
 }
 
 
@@ -91,46 +154,34 @@
 ========================================================= */
 
 .project-summary {
-  margin: 16px 0 0;
-
-  color: var(--text-2);
-  font-size: 0.9rem;
-  line-height: 1.65;
-}
-
-.project-highlights {
-  margin: 14px 0 0;
-  padding: 0;
-  list-style: none;
-
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.project-highlights li {
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
-
-  color: var(--navy);
-  font-size: 0.84rem;
+  margin-top: 16px;
+  color: var(--label-2);
+  font-size: 0.9375rem;
   line-height: 1.5;
 }
 
-.project-highlights li::before {
-  content: "✓";
-  display: grid;
-  place-items: center;
-  flex: 0 0 18px;
-  height: 18px;
-  margin-top: 1px;
+.highlights {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
 
-  border-radius: var(--radius-sm);
-  background: var(--primary-strong);
-  color: #ffffff;
-  font-size: 0.62rem;
-  font-weight: 700;
+.highlights li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  color: var(--label);
+  font-size: 0.875rem;
+  line-height: 1.45;
+}
+
+.highlights app-glyph {
+  margin-top: 2px;
+  color: var(--tone-text);
+  font-size: 0.95rem;
 }
 
 
@@ -140,311 +191,183 @@
 
 .project-footer {
   display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 14px;
-
+  flex-direction: column;
+  gap: 18px;
   margin-top: auto;
-  padding-top: 20px;
+  padding-top: 22px;
 }
 
-.project-tags {
+.project-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
-
-  margin: 0;
-  padding: 0;
-  list-style: none;
+  gap: 8px;
 }
 
-.tag-item {
-  padding: 3px 8px;
-
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-  background: var(--bg-subtle);
-  color: var(--text-2);
-
-  font-size: 0.7rem;
-  font-weight: 500;
-  line-height: 1.5;
-}
-
-.project-link {
-  flex-shrink: 0;
-}
-
-.project-link iconify-icon {
-  font-size: 1rem;
-}
-
-
-/* =========================================================
-   VIDEO CARD (photovoltaic platform)
-========================================================= */
-
-.project-card.has-video {
-  display: grid;
-  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
-  gap: 32px;
-  align-items: center;
-  padding: 28px;
-}
-
-.project-video {
-  margin: 0;
-  min-width: 0;
-}
-
-.video-title {
-  margin-bottom: 12px;
+.project-actions app-glyph {
   font-size: 0.8rem;
-  text-align: center;
-}
-
-.project-video video {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 1440 / 670;
-
-  border-radius: var(--radius);
-  background: var(--bg-muted);
-  box-shadow: var(--media-shadow);
-}
-
-.video-caption {
-  margin: 10px 0 0;
-  color: var(--text-3);
-  font-size: 0.74rem;
-  text-align: center;
 }
 
 
 /* =========================================================
-   WIDE — EVA-Guard: step bar (its pipeline) + detail columns
+   WIDE — flagship (EVA-Guard)
 ========================================================= */
 
 .project-card.wide {
   display: grid;
-  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-  gap: 36px;
-  padding: 30px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
+  gap: 0;
 }
 
-.project-card.wide .project-title {
-  font-size: 1.35rem;
+.wide .project-body {
+  padding: clamp(26px, 3.4vw, 44px);
 }
 
-.project-card.wide .project-icon {
-  width: 52px;
-  height: 52px;
-  flex-basis: 52px;
-  font-size: 1.6rem;
+.wide .media {
+  align-self: stretch;
+  height: 100%;
+  min-height: 340px;
+  aspect-ratio: auto;
 }
 
-.project-progress {
+.wide .media-poster {
+  object-position: left top;
+}
+
+.feature-eyebrow {
+  margin-bottom: 14px;
+  color: var(--accent-text);
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.wide .project-icon {
+  --size: 60px;
+}
+
+.wide .project-title {
+  font-size: clamp(1.75rem, 3vw, 2.25rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+.wide .project-summary {
+  font-size: 1.0625rem;
+}
+
+.wide .project-footer {
+  padding-top: 26px;
+}
+
+/* Pipeline — iOS step dots joined by a line */
+.pipeline {
+  display: flex;
+  margin: 26px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pipeline li {
+  position: relative;
+  flex: 1;
   min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: 22px;
-}
-
-/* The reference progress bar: squares + connectors + labels */
-.roadmap {
-  display: flex;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  counter-reset: none;
-}
-
-.roadmap li {
-  position: relative;
-  flex: 1;
-
-  display: flex;
-  flex-direction: column;
   align-items: center;
-  gap: 7px;
-
+  gap: 8px;
   text-align: center;
 }
 
-/* connector to the previous step */
-.roadmap li + li::before {
+.pipeline li + li::before {
   content: "";
   position: absolute;
-  top: 11px;
-  right: 50%;
-  width: 100%;
+  top: 13px;
+  right: calc(50% + 17px);
+  width: calc(100% - 34px);
   height: 2px;
-  background: var(--border-strong);
-  z-index: 0;
+  border-radius: 1px;
+  background: var(--separator-strong);
 }
 
-.roadmap li.done + li.done::before {
-  background: var(--primary-strong);
+.pipeline li.done + li.done::before {
+  background: var(--accent);
 }
 
-.roadmap-box {
-  position: relative;
-  z-index: 1;
-
+.pipeline-dot {
   display: grid;
   place-items: center;
-  width: 24px;
-  height: 24px;
-
-  border-radius: var(--radius-sm);
-  background: var(--bg-subtle);
-  box-shadow: 0 0 0 1px var(--border-strong);
-  color: var(--text-2);
-
-  font-size: 0.7rem;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--fill);
+  color: var(--label-2);
+  font-size: 0.75rem;
   font-weight: 600;
 }
 
-.roadmap li.done .roadmap-box {
-  background: var(--primary-strong);
-  box-shadow: none;
+.pipeline li.done .pipeline-dot {
+  background: var(--accent);
   color: #ffffff;
+  box-shadow: 0 4px 10px rgba(0, 122, 255, 0.3);
 }
 
-.roadmap-label {
-  max-width: 110px;
-  color: var(--text-3);
-  font-size: 0.62rem;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  line-height: 1.3;
-  text-transform: uppercase;
+.pipeline-label {
+  max-width: 100%;
+  padding: 0 2px;
+  color: var(--label-2);
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.25;
 }
 
-.roadmap li.done .roadmap-label {
-  color: var(--primary-text);
-}
-
-.progress-columns {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-}
-
-.progress-block {
-  padding: 16px;
-  border-radius: var(--radius-sm);
-}
-
-.progress-block h5 {
-  margin: 0 0 10px;
-  font-size: 0.68rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-}
-
-.progress-block ul {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-
-  display: flex;
-  flex-direction: column;
-  gap: 7px;
-}
-
-.progress-block li {
-  position: relative;
-  padding-left: 16px;
-
-  font-size: 0.82rem;
-  line-height: 1.45;
-}
-
-.progress-block li::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 0.5em;
-  width: 7px;
-  height: 7px;
-  border-radius: 2px;
-}
-
-.progress-block.built {
-  background: var(--primary-soft);
-}
-
-.progress-block.built h5 {
-  color: var(--primary-text);
-}
-
-.progress-block.built li {
-  color: var(--navy);
-}
-
-.progress-block.built li::before {
-  background: var(--primary-strong);
-}
-
-.progress-block.planned {
-  border: 1px dashed var(--border-strong);
-}
-
-.progress-block.planned h5,
-.progress-block.planned li {
-  color: var(--text-3);
-}
-
-.progress-block.planned li::before {
-  border: 1.5px solid var(--border-strong);
-}
-
-
-/* Detail columns span the whole card under the summary + step bar */
-.project-card.wide.has-details .project-progress {
-  justify-content: center;
-}
-
-.project-details {
+/* Detail tiles under the fold of the card */
+.feature-details {
   grid-column: 1 / -1;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
+  gap: 1px;
+  border-top: 1px solid var(--separator);
+  background: var(--separator);
 }
 
-/* One accent per column, all from the palette: blue, violet, navy */
-.detail-block {
-  --detail-soft: var(--primary-soft);
-  --detail-text: var(--primary-text);
-  --detail-fill: var(--primary-strong);
-  background: var(--detail-soft);
+.detail-tile {
+  padding: 24px clamp(22px, 3vw, 32px) 26px;
+  background: var(--surface-solid);
 }
 
-.detail-block:nth-child(2) {
-  --detail-soft: var(--purple-soft);
-  --detail-text: var(--purple-text);
-  --detail-fill: var(--purple-strong);
+.detail-tile h5 {
+  margin-bottom: 12px;
+  font-family: var(--font);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  letter-spacing: -0.012em;
 }
 
-.detail-block:nth-child(3) {
-  --detail-soft: var(--tone-navy-soft);
-  --detail-text: var(--tone-navy-text);
-  --detail-fill: var(--tone-navy-fill);
+.detail-tile ul {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
-.detail-block h5 {
-  color: var(--detail-text);
+.detail-tile li {
+  position: relative;
+  padding-left: 16px;
+  color: var(--label-2);
+  font-size: 0.875rem;
+  line-height: 1.45;
 }
 
-.detail-block li {
-  color: var(--navy);
-}
-
-.detail-block li::before {
-  background: var(--detail-fill);
+.detail-tile li::before {
+  content: "";
+  position: absolute;
+  top: 0.55em;
+  left: 2px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
 }
 
 
@@ -452,32 +375,26 @@
    COMPACT
 ========================================================= */
 
-.project-card.compact {
-  padding: 20px;
+.compact .project-body {
+  padding: 22px;
 }
 
-.project-card.compact .project-head {
-  flex-wrap: wrap;
+.compact .project-icon {
+  --size: 40px;
 }
 
-.project-card.compact .project-icon {
-  width: 38px;
-  height: 38px;
-  flex-basis: 38px;
-  font-size: 1.15rem;
+.compact .project-title {
+  font-size: 1.0625rem;
 }
 
-.project-card.compact .project-title {
-  font-size: 0.98rem;
-}
-
-.project-card.compact .project-summary {
+.compact .project-summary {
   margin-top: 12px;
-  font-size: 0.85rem;
+  font-size: 0.875rem;
 }
 
-.project-card.compact .project-footer {
-  padding-top: 16px;
+.compact .project-footer {
+  gap: 14px;
+  padding-top: 18px;
 }
 
 
@@ -485,46 +402,34 @@
    RESPONSIVE
 ========================================================= */
 
-@media (max-width: 1000px) {
-  .project-card.has-video,
+@media (max-width: 960px) {
   .project-card.wide {
     grid-template-columns: 1fr;
-    gap: 24px;
   }
-}
 
-@media (max-width: 760px) {
-  .project-details {
+  .wide .media {
+    order: -1;
+    height: auto;
+    min-height: 0;
+    aspect-ratio: 16 / 9;
+  }
+
+  .feature-details {
     grid-template-columns: 1fr;
   }
 }
 
 @media (max-width: 560px) {
-  .project-card,
-  .project-card.has-video,
-  .project-card.wide {
-    padding: 18px;
+  .project-body,
+  .compact .project-body {
+    padding: 20px;
   }
 
-  .project-head {
-    flex-wrap: wrap;
+  .pipeline-label {
+    font-size: 0.625rem;
   }
 
-  .progress-columns {
-    grid-template-columns: 1fr;
-  }
-
-  .roadmap-label {
-    font-size: 0.56rem;
-    letter-spacing: 0.02em;
-  }
-
-  .project-footer {
-    flex-direction: column;
-    align-items: stretch;
-  }
-
-  .project-link {
-    justify-content: center;
+  .project-actions .btn {
+    flex: 1 1 auto;
   }
 }

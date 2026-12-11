@@ -1,24 +1,48 @@
-<section class="skills-section">
+<div class="section skills">
 
-  <div class="section-header">
-    <p class="section-eyebrow"><span class="step active">4</span> Skills</p>
-    <h2 class="section-title">Technical skills</h2>
-    <p class="section-description">
-      Grouped by domain, each linked to the projects where I used it.
-    </p>
+  <header class="section-head" appReveal>
+    <p class="eyebrow">Skills</p>
+    <h2 class="section-title">The tools behind the work.</h2>
+    <p class="section-lead">Grouped by domain, each linked to the projects where I used it.</p>
+  </header>
+
+
+  <!-- Segmented control: highlights one domain, dims the others -->
+  <div class="segmented-wrap" appReveal>
+    <div
+      class="segmented"
+      role="group"
+      aria-label="Highlight a domain"
+      [style.--count]="segments.length"
+      [style.--index]="selectedIndex()"
+    >
+      <span class="segment-thumb" aria-hidden="true"></span>
+      @for (segment of segments; track segment.id) {
+        <button
+          type="button"
+          class="segment"
+          [class.active]="selected() === segment.id"
+          [attr.aria-pressed]="selected() === segment.id"
+          (click)="select(segment.id)"
+        >{{ segment.short }}</button>
+      }
+    </div>
   </div>
 
 
   <div class="skills-grid">
-    @for (category of categories; track category.name) {
+    @for (category of categories; track category.id; let i = $index) {
       <app-skills-card
+        [class.dimmed]="selected() !== 'all' && selected() !== category.id"
+        [class.focused]="selected() === category.id"
         [categoryName]="category.name"
         [categoryIcon]="category.icon"
         [tone]="category.tone"
         [skills]="category.skills"
-        [usedIn]="category.usedIn">
-      </app-skills-card>
+        [usedIn]="category.usedIn"
+        [appReveal]="(i % 3) * 70"
+      ></app-skills-card>
     }
   </div>
 
-</section>
+</div>

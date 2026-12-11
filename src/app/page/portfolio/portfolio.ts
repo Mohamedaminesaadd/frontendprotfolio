@@ -11,13 +11,14 @@ import { filter } from 'rxjs';
 import { Home } from '../home/home';
 import { About } from '../about/about';
 import { Projects } from '../projects/projects';
+import { Experience } from '../experience/experience';
 import { Skills } from '../skills/skills';
 import { Contact } from '../contact/contact';
 import { SiteFooter } from '../../shared/site-footer/site-footer';
 
 
 /** Routes that map to a section of this single-page portfolio. */
-const SECTION_ROUTES = ['about', 'projects', 'skills', 'contact'];
+const SECTION_ROUTES = ['about', 'projects', 'experience', 'skills', 'contact'];
 
 
 @Component({
@@ -29,6 +30,7 @@ const SECTION_ROUTES = ['about', 'projects', 'skills', 'contact'];
     Home,
     About,
     Projects,
+    Experience,
     Skills,
     Contact,
     SiteFooter

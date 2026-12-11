@@ -6,7 +6,7 @@ import {
 import { RouterOutlet } from '@angular/router';
 
 import { Navbar } from './shared/navbar/navbar';
-import { StarField } from './components/star-field/star-field';
+import { AmbientBackground } from './components/ambient-background/ambient-background';
 
 @Component({
   selector: 'app-root',
@@ -15,7 +15,7 @@ import { StarField } from './components/star-field/star-field';
   imports: [
     RouterOutlet,
     Navbar,
-    StarField
+    AmbientBackground
   ],
 
   schemas: [

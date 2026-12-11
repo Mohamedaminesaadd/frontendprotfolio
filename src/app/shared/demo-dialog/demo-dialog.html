@@ -1,0 +1,35 @@
+<dialog
+  #dialog
+  class="demo-dialog"
+  aria-labelledby="demo-title"
+  (close)="onClosed()"
+  (click)="onDialogClick($event)"
+>
+  @if (demo(); as d) {
+    <div class="sheet">
+      <header class="sheet-head">
+        <div class="sheet-titles">
+          <h3 id="demo-title">{{ d.project }}</h3>
+          <p>{{ d.video.caption }}</p>
+        </div>
+        <button type="button" class="icon-btn sheet-close" (click)="close()" aria-label="Close the demonstration">
+          <app-glyph name="close"></app-glyph>
+        </button>
+      </header>
+
+      <video
+        class="sheet-video"
+        controls
+        autoplay
+        playsinline
+        preload="auto"
+        [src]="d.video.src"
+        [attr.poster]="d.video.poster || null"
+        [style.aspect-ratio]="d.video.width + ' / ' + d.video.height"
+        [attr.aria-label]="d.video.title + ' — ' + d.project"
+      >
+        <a [href]="d.video.src">Download the demonstration video</a>
+      </video>
+    </div>
+  }
+</dialog>

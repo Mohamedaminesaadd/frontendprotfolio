@@ -13,8 +13,12 @@ export type ProjectTone = 'blue' | 'green' | 'sky' | 'purple' | 'navy';
 
 export interface ProjectVideo {
   src: string;
+  /** Still frame from the video itself, shown before playback. */
+  poster?: string;
   title: string;
   caption: string;
+  /** Running time, as m:ss. */
+  duration?: string;
   width: number;
   height: number;
 }
@@ -51,7 +55,7 @@ export interface Project {
   /** Future objectives — shown separately, never as done. */
   planned?: string[];
 
-  /** Step bar on the wide card (EVA-Guard: its monitoring pipeline). */
+  /** Step bar on the wide card (EVA-Guard: its detection pipeline). */
   roadmap?: RoadmapStep[];
   /** Accessible name of the step bar. */
   roadmapLabel?: string;
@@ -79,50 +83,120 @@ export const PROJECTS: Project[] = [
     fileName: 'monitoring-rust/src/main.rs',
     fileIcon: 'simple-icons:rust',
     title: 'EVA-Guard',
-    context: 'Ethereum node security monitoring · Rust',
+    context: 'Ethereum node security · Rust · ML · AI agents',
     status: 'completed',
     statusLabel: 'Completed',
     summary:
-      'A Rust monitoring engine for Geth Ethereum nodes. It polls the node over JSON-RPC and records security-related observations — peer churn, RPC health, sync state and host load — as a stable dataset for attack analysis.',
-    roadmapLabel: 'Monitoring pipeline',
+      'Security monitoring for a private Ethereum testnet of 5 Geth + Lighthouse nodes. A Rust engine collects node metrics, an ML model flags RPC flooding and eclipse attacks, and AI agents investigate each alert.',
+    roadmapLabel: 'Detection pipeline',
     roadmap: [
-      { label: 'Geth JSON-RPC', done: true },
-      { label: '5 collectors', done: true },
-      { label: 'Fault-tolerant scheduler', done: true },
-      { label: 'JSONL observations', done: true }
+      { label: 'Kurtosis testnet', done: true },
+      { label: 'Rust monitoring', done: true },
+      { label: 'ML detection', done: true },
+      { label: 'AI investigation', done: true },
+      { label: 'Dashboard', done: true }
     ],
     details: [
       {
         heading: 'Monitoring engine',
         items: [
-          'Async Geth JSON-RPC client (Tokio, reqwest)',
-          'Chain, P2P, RPC, network and system collectors',
-          'Keeps running when Geth is down; missing data is null, never 0'
+          'Async Rust collectors: Geth, beacon, validator and host metrics',
+          'Scripted RPC flooding and eclipse attacks on the testnet',
+          'Missing data stays null, never 0'
         ]
       },
       {
-        heading: 'Attack-relevant signals',
+        heading: 'ML detection',
         items: [
-          'Peer churn: new vs. disconnected peers per cycle',
-          'RPC availability and latency, sync state',
-          'Host traffic, TCP connections, CPU and memory'
+          'Logistic regression on 69 node features',
+          'Normal · RPC flooding · eclipse: 95.6 % accuracy on a held-out session',
+          'Live predictions served by FastAPI'
         ]
       },
       {
-        heading: 'Validation',
+        heading: 'AI investigation',
         items: [
-          'Integration tests against a mock Geth node',
-          'Timeouts, malformed replies, full peer rotation',
-          'Run against a local Geth node'
+          'Hypothesis and confirmation agents (LangGraph, local Ollama)',
+          'RAG over Geth, devp2p, Lighthouse and attack papers (Chroma)',
+          'Angular dashboard: nodes, alerts, incidents, reports'
         ]
       }
     ],
-    tags: ['Rust', 'Tokio', 'Geth', 'Ethereum', 'JSON-RPC'],
-    codeUrl: `${GH}/EVA-Guard_Project`
+    tags: ['Rust', 'Tokio', 'Ethereum', 'Kurtosis', 'scikit-learn', 'FastAPI', 'LangGraph', 'Angular'],
+    codeUrl: `${GH}/EVA-Guard_Project/tree/kurtosis_dev`,
+    video: {
+      src: 'media/eva-guard/demo.mp4',
+      duration: '6:33',
+      poster: 'media/eva-guard/poster.jpg',
+      title: 'Project Demonstration',
+      caption: 'With audio · testnet launch, live monitoring, ML alerts, AI incident investigation',
+      width: 1920,
+      height: 1080
+    }
   },
 
 
   /* ---------------- FEATURED ---------------- */
+
+  {
+    id: 'fogshield',
+    group: 'featured',
+    tone: 'sky',
+    fileName: 'fog_agent/voting/voting_engine.py',
+    fileIcon: 'mdi:server-security',
+    title: 'FogShield',
+    context: 'Decentralised security monitoring for fog nodes',
+    status: 'completed',
+    statusLabel: 'Completed',
+    summary:
+      'Each fog node detects suspicious activity on its own, then its peers vote on the alert. No central server.',
+    highlights: [
+      'Suricata and Zeek collectors, rule-based local detection',
+      'Peer-to-peer voting over WireGuard (quorum + majority)',
+      'Angular dashboard: nodes, events, alerts, votes, health'
+    ],
+    tags: ['Python', 'FastAPI', 'Suricata', 'Zeek', 'WireGuard', 'SQLite', 'Angular'],
+    codeUrl: `${GH}/Fog_cybersecurity_system`,
+    video: {
+      src: 'media/fogshield/demo.mp4',
+      duration: '5:32',
+      poster: 'media/fogshield/poster.jpg',
+      title: 'Project Demonstration',
+      caption: 'No audio · 3 fog nodes: overview, alerts, events, voting rounds, health',
+      width: 1920,
+      height: 960
+    }
+  },
+
+  {
+    id: 'aisec',
+    group: 'featured',
+    tone: 'purple',
+    fileName: 'aisec_worker/workflow',
+    fileIcon: 'mdi:shield-search',
+    title: 'AISec',
+    context: 'AI-assisted API security testing',
+    status: 'completed',
+    statusLabel: 'Completed',
+    summary:
+      'Seven AI agents plan API security tests on isolated lab targets. Code enforces the scope, and a human approves before anything runs.',
+    highlights: [
+      'CrewAI agents on a local Ollama model',
+      'Scope, payload and rate-limit policy with a hash-chained audit log',
+      'Results compared with OWASP ZAP; PDF and JSON reports'
+    ],
+    tags: ['Python', 'CrewAI', 'Ollama', 'FastAPI', 'PostgreSQL', 'OWASP ZAP', 'React'],
+    codeUrl: `${GH}/test_qualite_project`,
+    video: {
+      src: 'media/aisec/demo.mp4',
+      duration: '4:43',
+      poster: 'media/aisec/poster.jpg',
+      title: 'Project Demonstration',
+      caption: 'No audio · OpenAPI import, agent workflow, test plan, approval, report',
+      width: 1920,
+      height: 1080
+    }
+  },
 
   {
     id: 'hpis',
@@ -187,6 +261,8 @@ export const PROJECTS: Project[] = [
     codeUrl: `${GH}/platefome-de-gestion-de-travaill-dans-les-project-photopholtiaque`,
     video: {
       src: 'media/pv/demo.mp4',
+      poster: 'media/pv/poster.jpg',
+      duration: '1:33',
       title: 'Project Demonstration',
       caption: 'No audio · dashboard, projects, tasks, Gantt, technician view',
       width: 1440,

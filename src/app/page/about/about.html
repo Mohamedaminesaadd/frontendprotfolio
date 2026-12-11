@@ -1,51 +1,79 @@
-<section class="about-section">
+<div class="section about">
 
-  <!-- HEADER -->
-  <div class="section-header">
-    <p class="section-eyebrow"><span class="step active">2</span> About me</p>
-    <h2 class="section-title">Who I am</h2>
-    <p class="section-description">
-      A Computer Engineering student building secure, intelligent and distributed system for real-world applications. I am passionate about software development, cybersecurity, and cloud computing. I enjoy learning new technologies and applying them to solve complex problems.
+  <header class="section-head" appReveal>
+    <p class="eyebrow">About</p>
+    <h2 class="section-title">Building secure,<br />intelligent systems.</h2>
+    <p class="section-lead">
+      A final-year Computer Engineering student who enjoys turning complex problems into
+      reliable software — across AI, cybersecurity and distributed systems.
     </p>
+  </header>
+
+
+  <div class="bento">
+
+    <!-- Academic background -->
+    <article class="card tile tile-education" appReveal>
+      <span class="app-icon tone-blue"><app-glyph name="graduation"></app-glyph></span>
+      <p class="tile-label">Academic background</p>
+      <h3 class="tile-title">National Engineering School of Sfax (ENIS)</h3>
+      <p class="tile-text">Engineering degree in Computer Engineering · expected graduation 2027, after two years of intensive preparatory studies in mathematics and physics.</p>
+      <ul class="chips tile-chips" aria-label="Relevant coursework">
+        @for (course of coursework; track course) {
+          <li class="chip">{{ course }}</li>
+        }
+      </ul>
+    </article>
+
+    <!-- Professional objective -->
+    <article class="card tile tile-objective" appReveal="80">
+      <span class="app-icon tone-green"><app-glyph name="target"></app-glyph></span>
+      <p class="tile-label">Professional objective</p>
+      <h3 class="tile-title tile-title-lg">An end-of-studies (PFE) internship in cybersecurity.</h3>
+      <p class="tile-text">Especially the security of distributed systems, cyber-threat detection and AI applied to cybersecurity.</p>
+      <a class="link-chevron tile-link" routerLink="/contact">Get in touch</a>
+    </article>
+
+    <!-- Technical interests -->
+    <article class="card tile tile-interests" appReveal>
+      <p class="tile-label">Technical interests</p>
+      <ul class="rows">
+        @for (item of interests; track item.title) {
+          <li class="row">
+            <span [class]="'app-icon tone-' + item.tone"><app-glyph [name]="item.icon"></app-glyph></span>
+            <span class="row-text">
+              <span class="row-title">{{ item.title }}</span>
+              <span class="row-detail">{{ item.detail }}</span>
+            </span>
+          </li>
+        }
+      </ul>
+    </article>
+
+    <!-- Main areas of expertise -->
+    <article class="card tile tile-expertise" appReveal="80">
+      <p class="tile-label">Main areas of expertise</p>
+      <ul class="expertise">
+        @for (item of expertise; track item.title) {
+          <li [class]="'expertise-item tone-' + item.tone">
+            <span class="expertise-icon"><app-glyph [name]="item.icon"></app-glyph></span>
+            <span class="row-title">{{ item.title }}</span>
+            <span class="row-detail">{{ item.detail }}</span>
+          </li>
+        }
+      </ul>
+    </article>
+
+    <!-- Quick facts -->
+    <ul class="facts" aria-label="Quick facts">
+      @for (fact of facts; track fact.label; let i = $index) {
+        <li class="card fact" [appReveal]="i * 60">
+          <span class="fact-value">{{ fact.value }}</span>
+          <span class="fact-label">{{ fact.label }}</span>
+        </li>
+      }
+    </ul>
+
   </div>
 
-  <!-- LEFT: Profile -->
-  <div class="about-editor">
-    <app-code-editor></app-code-editor>
-  </div>
-
-  <!-- RIGHT: Certificates -->
-  <div class="about-terminal">
-    <app-about-terminal></app-about-terminal>
-  </div>
-
-  <!-- QUICK FACTS (all from the CV) -->
-  <div class="stats-grid">
-
-    <app-stat-card
-      value="ENIS"
-      label="Computer Engineering"
-      tone="blue"
-    ></app-stat-card>
-
-    <app-stat-card
-      value="2027"
-      label="Expected graduation"
-      tone="sky"
-    ></app-stat-card>
-
-    <app-stat-card
-      value="4"
-      label="Certifications"
-      tone="purple"
-    ></app-stat-card>
-
-    <app-stat-card
-      value="AR · FR · EN"
-      label="Languages"
-      tone="navy"
-    ></app-stat-card>
-
-  </div>
-
-</section>
+</div>

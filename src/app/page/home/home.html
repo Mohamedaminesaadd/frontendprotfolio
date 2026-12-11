@@ -1,17 +1,67 @@
-<div class="home-page">
+<div class="hero">
 
-  <section class="hero-section">
+  <!-- ===================== IDENTITY ===================== -->
+  <div class="hero-copy">
 
-    <!-- Profile card -->
-    <div class="hero-terminal">
-      <app-terminal></app-terminal>
+    <div class="avatar-wrap rise r1">
+      <img
+        class="avatar"
+        src="media/profile/avatar.jpg"
+        alt="Mohamed Amine Saad"
+        width="360"
+        height="360"
+        fetchpriority="high"
+        decoding="async"
+      />
+      <span class="avatar-dot" aria-hidden="true"></span>
     </div>
 
-    <!-- AI assistant (real chatbot) -->
-    <div class="hero-visual">
-      <app-hero-visual-card></app-hero-visual-card>
+    <p class="availability rise r2">
+      <span class="pulse" aria-hidden="true"></span>
+      Available for a PFE internship
+    </p>
+
+    <h1 class="hero-name rise r3">Mohamed Amine Saad</h1>
+
+    <p class="hero-title rise r4">
+      Computer Engineering student
+      <span class="hero-focus">AI · Cybersecurity · Software Engineering</span>
+    </p>
+
+    <p class="hero-intro rise r5">
+      Final-year student at ENIS, Sfax. I build secure, intelligent and distributed
+      systems — from attack detection on Ethereum nodes to AI-assisted API security testing.
+    </p>
+
+    <div class="hero-ctas rise r6">
+      <a class="btn btn-primary btn-lg" routerLink="/projects">Explore my projects</a>
+      <a class="btn btn-tinted btn-lg" routerLink="/contact">Contact me</a>
     </div>
 
-  </section>
+    <div class="hero-meta rise r7">
+      <a
+        class="link-chevron"
+        href="files/Mohamed-Amine-Saad-CV.pdf"
+        download="Mohamed-Amine-Saad-CV.pdf"
+        type="application/pdf"
+      >Download CV</a>
+
+      <span class="meta-sep" aria-hidden="true"></span>
+
+      <a class="icon-btn" href="https://github.com/Mohamedaminesaadd" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile">
+        <iconify-icon icon="simple-icons:github" aria-hidden="true"></iconify-icon>
+      </a>
+      <a class="icon-btn" href="https://www.linkedin.com/in/mohamed-amine-50956b296/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile">
+        <iconify-icon icon="mdi:linkedin" aria-hidden="true"></iconify-icon>
+      </a>
+    </div>
+
+  </div>
+
+
+  <!-- ===================== AI ASSISTANT (real chatbot) ===================== -->
+  <div class="hero-window rise r-window">
+    <app-chat [embedded]="true"></app-chat>
+  </div>
 
 </div>

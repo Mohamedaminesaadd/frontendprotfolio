@@ -1,124 +1,120 @@
 <article
-  [class]="'project-card card tone-' + project.tone + ' ' + variant"
-  [class.has-video]="!!project.video"
-  [class.has-details]="!!project.details?.length"
+  [class]="'project-card card card-hover tone-' + project.tone + ' ' + variant"
+  [class.has-media]="!!project.video"
   [attr.aria-labelledby]="project.id + '-title'"
 >
 
-  <div class="project-main">
+  <!-- Demo poster (a button that opens the player) -->
+  <ng-template #media>
+    @if (project.video; as video) {
+      <button
+        type="button"
+        class="media"
+        (click)="play.emit()"
+        [attr.aria-label]="'Play the ' + project.title + ' demonstration' + (video.duration ? ', ' + video.duration : '')"
+      >
+        @if (video.poster) {
+          <img
+            class="media-poster"
+            [src]="video.poster"
+            alt=""
+            loading="lazy"
+            decoding="async"
+            [attr.width]="video.width"
+            [attr.height]="video.height"
+          />
+        }
+        <span class="media-play glass" aria-hidden="true"><app-glyph name="play"></app-glyph></span>
+        @if (video.duration) {
+          <span class="media-duration" aria-hidden="true">{{ video.duration }}</span>
+        }
+      </button>
+    }
+  </ng-template>
 
-    <!-- Header: icon, title, context, status -->
+  @if (variant !== 'wide') {
+    <ng-container [ngTemplateOutlet]="media"></ng-container>
+  }
+
+
+  <div class="project-body">
+
+    @if (variant === 'wide') {
+      <p class="feature-eyebrow">Flagship project</p>
+    }
+
     <header class="project-head">
-      <span class="project-icon" aria-hidden="true">
-        <iconify-icon [attr.icon]="project.fileIcon"></iconify-icon>
-      </span>
+      <span class="app-icon project-icon"><iconify-icon [attr.icon]="project.fileIcon" aria-hidden="true"></iconify-icon></span>
       <div class="project-titles">
         <h4 class="project-title" [id]="project.id + '-title'">{{ project.title }}</h4>
         @if (project.context) {
           <p class="project-context">{{ project.context }}</p>
         }
+        <span [class]="'badge ' + project.status">{{ project.statusLabel }}</span>
       </div>
-      <span [class]="'status-badge ' + project.status">{{ project.statusLabel }}</span>
     </header>
 
     <p class="project-summary">{{ project.summary }}</p>
 
+    @if (variant === 'wide' && project.roadmap?.length) {
+      <ol class="pipeline" [attr.aria-label]="project.roadmapLabel || 'Project phases'">
+        @for (step of project.roadmap; track step.label; let i = $index) {
+          <li [class.done]="step.done">
+            <span class="pipeline-dot" aria-hidden="true">
+              @if (step.done) { <app-glyph name="check"></app-glyph> } @else { {{ i + 1 }} }
+            </span>
+            <span class="pipeline-label">{{ step.label }}</span>
+            <span class="sr-only">{{ step.done ? '(built)' : '(planned)' }}</span>
+          </li>
+        }
+      </ol>
+    }
+
     @if (variant !== 'wide' && project.highlights?.length) {
-      <ul class="project-highlights">
+      <ul class="highlights">
         @for (item of project.highlights; track item) {
-          <li>{{ item }}</li>
+          <li><app-glyph name="check"></app-glyph><span>{{ item }}</span></li>
         }
       </ul>
     }
 
     <footer class="project-footer">
-      <ul class="project-tags" aria-label="Technologies">
+      <ul class="chips" aria-label="Technologies">
         @for (tag of project.tags; track tag) {
-          <li class="tag-item">{{ tag }}</li>
+          <li class="chip">{{ tag }}</li>
         }
       </ul>
-      <a
-        class="btn btn-secondary btn-sm project-link"
-        [href]="project.codeUrl"
-        target="_blank"
-        rel="noopener noreferrer"
-        [attr.aria-label]="'View ' + project.title + ' on GitHub'"
-      >
-        <iconify-icon icon="mdi:github" aria-hidden="true"></iconify-icon>
-        View code
-      </a>
+
+      <div class="project-actions">
+        @if (project.video) {
+          <button type="button" class="btn btn-primary btn-sm" (click)="play.emit()">
+            <app-glyph name="play"></app-glyph>
+            Watch demo
+          </button>
+        }
+        <a
+          class="btn btn-plain btn-sm"
+          [href]="project.codeUrl"
+          target="_blank"
+          rel="noopener noreferrer"
+          [attr.aria-label]="'View ' + project.title + ' on GitHub'"
+        >
+          <iconify-icon icon="simple-icons:github" aria-hidden="true"></iconify-icon>
+          GitHub
+        </a>
+      </div>
     </footer>
 
   </div>
 
 
-  <!-- Demo video (photovoltaic platform only) -->
-  @if (project.video; as video) {
-    <figure class="project-video">
-      <figcaption class="fs-title video-title">{{ video.title }}</figcaption>
-      <video
-        controls
-        playsinline
-        preload="metadata"
-        [attr.width]="video.width"
-        [attr.height]="video.height"
-        [src]="video.src + '#t=6'"
-        [attr.aria-label]="video.title + ' — ' + project.title"
-      >
-        <a [href]="video.src">Download the demonstration video</a>
-      </video>
-      <p class="video-caption">{{ video.caption }}</p>
-    </figure>
-  }
-
-
-  <!-- Wide card (EVA-Guard): step bar + titled columns -->
   @if (variant === 'wide') {
-    <div class="project-progress">
-
-      @if (project.roadmap?.length) {
-        <ol class="roadmap" [attr.aria-label]="project.roadmapLabel || 'Project phases'">
-          @for (step of project.roadmap; track step.label; let i = $index) {
-            <li [class.done]="step.done">
-              <span class="roadmap-box">{{ i + 1 }}</span>
-              <span class="roadmap-label">{{ step.label }}</span>
-              <span class="sr-only">{{ step.done ? '(built)' : '(planned)' }}</span>
-            </li>
-          }
-        </ol>
-      }
-
-      @if (!project.details?.length) {
-        <div class="progress-columns">
-          @if (project.highlights?.length) {
-            <div class="progress-block built">
-              <h5>Built — phase 1</h5>
-              <ul>
-                @for (item of project.highlights; track item) {
-                  <li>{{ item }}</li>
-                }
-              </ul>
-            </div>
-          }
-          @if (project.planned?.length) {
-            <div class="progress-block planned">
-              <h5>Next — planned</h5>
-              <ul>
-                @for (item of project.planned; track item) {
-                  <li>{{ item }}</li>
-                }
-              </ul>
-            </div>
-          }
-        </div>
-      }
-
-    </div>
+    <ng-container [ngTemplateOutlet]="media"></ng-container>
 
     @if (project.details?.length) {
-      <div class="project-details">
-        @for (block of project.details; track block.heading) {
-          <section class="progress-block detail-block">
+      <div class="feature-details">
+        @for (block of project.details; track block.heading; let i = $index) {
+          <section class="detail-tile">
             <h5>{{ block.heading }}</h5>
             <ul>
               @for (item of block.items; track item) {

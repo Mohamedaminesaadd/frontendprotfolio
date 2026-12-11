@@ -24,6 +24,7 @@ import {
 } from '../../models/chat.model';
 
 import { MessageComponent } from '../message/message';
+import { Glyph } from '../glyph/glyph';
 
 
 @Component({
@@ -34,7 +35,8 @@ import { MessageComponent } from '../message/message';
     CommonModule,
     FormsModule,
     RouterLink,
-    MessageComponent
+    MessageComponent,
+    Glyph
   ],
 
   templateUrl: './chat.html',

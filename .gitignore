@@ -41,3 +41,8 @@ testem.log
 # System files
 .DS_Store
 Thumbs.db
+
+# raw demo recordings (the site serves the compressed copies in public/media)
+/data/videos/
+# original profile photo (the site serves the cropped public/media/profile/avatar.jpg)
+/data/photos/

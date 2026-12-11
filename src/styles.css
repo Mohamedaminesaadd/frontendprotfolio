@@ -1,234 +1,171 @@
 /* =========================================================
-   DESIGN SYSTEM — night sky: deep navy + blue + white + subtle violet
-   Background: "Pure CSS Parallax Pixel Stars" (radial #1B2735 → #090A0F,
-   three layers of white pixel stars drifting upward — app-star-field).
-   Kept from the earlier direction (Atakan Goktepe's multi-step form):
-   - "fieldset" cards — slightly lighter navy surfaces with a hairline
-   - Montserrat, uppercase titles + muted subtitles
-   - flat blue (#4568A8) actions with a gap focus ring
-   - numbered square steps joined by a line (progress bar)
-   Palette: deep navy #1B2735 · space #090A0F · blue #4568A8 ·
-   soft blue #8FAFD6 · light sky #F3F6FA · white · neutral gray ·
-   subtle violet. Green is kept only as the semantic "completed" color.
-   Token rule: *-strong = FILL (white text on it), *-text = TEXT color.
-   Historic names: --primary* is now BLUE, --orange* is SKY BLUE,
-   --purple* is the subtle VIOLET, --navy is the main text color.
+   DESIGN SYSTEM — Apple-inspired (iOS / macOS)
 
-   THEMES — <html data-theme="dark|light">, set before first paint by the
-   inline script in index.html and toggled by ThemeService.
-   :root holds the DARK theme (also the no-JS fallback);
-   :root[data-theme="light"] below overrides only what changes.
+   Light: #F5F5F7 canvas, white translucent cards, #1D1D1F text,
+   #007AFF accent. Dark: macOS dark appearance (black canvas,
+   #1C1C1E surfaces). Theme = <html data-theme="light|dark">, set
+   before first paint by the inline script in index.html and
+   toggled by ThemeService.
+
+   Contrast (WCAG AA) — the brand values are kept where they pass:
+   - #86868B (--label-3) only for large text, icons and meta;
+     small secondary text uses #6E6E73 (--label-2, 4.7:1).
+   - #007AFF (--accent) for icons, indicators and focus rings;
+     button fills use #0071E3 (white 4.7:1), links #0066CC.
+
+   Token rule: --tone-a/--tone-b = icon-tile gradient (white glyph on it),
+   --tone-text = colored text on a card, --tone-soft = tinted background.
 ========================================================= */
 
 :root {
-  color-scheme: dark;
+  color-scheme: light;
 
-  /* Space backdrop */
-  --space-deep: #090a0f;
-  --space-navy: #1b2735;
+  /* Canvas + surfaces */
+  --bg: #f5f5f7;
+  --bg-elevated: #ffffff;
+  --surface: rgba(255, 255, 255, 0.74);
+  --surface-strong: rgba(255, 255, 255, 0.9);
+  --surface-solid: #ffffff;
+  --fill: rgba(120, 120, 128, 0.12);
+  --fill-2: rgba(120, 120, 128, 0.07);
+  --separator: rgba(60, 60, 67, 0.12);
+  --separator-strong: rgba(60, 60, 67, 0.22);
 
-  /* Surfaces — slightly lighter than the sky so cards read as panels */
-  --bg: #121a25;
-  --bg-subtle: #172130;
-  --bg-muted: #1f2b3b;
-  --bg-input: #0d131c;
-  --ink: #2b3c52;               /* dark slate fill (avatars, brand mark) */
-  --ring-gap: var(--bg);
+  /* Labels */
+  --label: #1d1d1f;
+  --label-2: #6e6e73;
+  --label-3: #86868b;
+  --label-on-accent: #ffffff;
 
-  /* Borders — soft blue-gray hairlines */
-  --border: rgba(148, 163, 184, 0.14);
-  --border-strong: rgba(148, 163, 184, 0.32);
+  /* Accent — Apple blue */
+  --accent: #007aff;
+  --accent-fill: #0071e3;
+  --accent-fill-hover: #0077ed;
+  --accent-text: #0066cc;
+  --accent-soft: rgba(0, 122, 255, 0.1);
+  --accent-soft-hover: rgba(0, 122, 255, 0.16);
 
-  /* Text — near-white, two muted blue-grays */
-  --navy: #e8edf3;              /* historic name: heading/body text color */
-  --text: #e8edf3;
-  --text-2: #b4c0ce;
-  --text-3: #8d9aab;
-  --slate: #8fa3bf;             /* blue-gray accent */
+  /* Semantic */
+  --green: #34c759;
+  --green-text: #1e7b34;
+  --green-soft: rgba(52, 199, 89, 0.14);
+  --indigo-text: #5856d6;
+  --indigo-soft: rgba(88, 86, 214, 0.12);
+  --danger: #ff3b30;
+  --danger-text: #c4251c;
 
-  /* Green — semantic "completed" */
-  --green: #27ae60;
-  --green-strong: #1e8449;
-  --green-hover: #196f3d;
-  --green-text: #63d391;
-  --green-soft: rgba(39, 174, 96, 0.14);
-  --green-border: rgba(39, 174, 96, 0.4);
+  /* Glass (navigation, floating windows) */
+  --glass-bg: rgba(255, 255, 255, 0.62);
+  --glass-border: rgba(255, 255, 255, 0.78);
+  --glass-shadow: 0 10px 40px rgba(0, 0, 0, 0.08), 0 1px 3px rgba(0, 0, 0, 0.05);
+  --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.9), inset 0 -1px 0 rgba(0, 0, 0, 0.03);
+  --glass-sheen: linear-gradient(135deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0) 42%);
 
-  /* Primary — blue (#4568A8 family); white on #4568A8 = 5.5:1 */
-  --primary: #6f93d4;
-  --primary-strong: #4568a8;
-  --primary-hover: #3a5a94;
-  --primary-text: #8fafd6;
-  --primary-soft: rgba(69, 104, 168, 0.2);
-  --primary-border: rgba(143, 175, 214, 0.45);
+  /* Cards */
+  --card-border: rgba(0, 0, 0, 0.05);
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.04), 0 8px 28px rgba(0, 0, 0, 0.05);
+  --shadow-hover: 0 2px 8px rgba(0, 0, 0, 0.05), 0 24px 56px rgba(0, 0, 0, 0.11);
+  --shadow-media: 0 1px 2px rgba(0, 0, 0, 0.06), 0 12px 32px rgba(0, 0, 0, 0.12);
 
-  /* Footer — charcoal, matches the night sky */
-  --footer-charcoal: #0c1017;
+  /* Ambient background orbs */
+  --orb-1: rgba(0, 122, 255, 0.1);
+  --orb-2: rgba(175, 82, 222, 0.07);
+  --orb-3: rgba(90, 200, 250, 0.1);
 
-  /* Sky blue (historic name "orange") — the lighter, cooler blue */
-  --orange: #6fa8dc;
-  --orange-strong: #2d6a96;
-  --orange-text: #9cc8ec;
-  --orange-soft: rgba(111, 168, 220, 0.14);
-  --orange-border: rgba(111, 168, 220, 0.4);
+  /* Chat bubbles (iMessage) */
+  --bubble-user: #0071e3;
+  --bubble-ai: #e9e9eb;
+  --bubble-ai-text: #1d1d1f;
 
-  /* Subtle violet — secondary accent */
-  --purple: #8e7cc3;
-  --purple-strong: #6a59a8;
-  --purple-text: #bcb0ea;
-  --purple-soft: rgba(142, 124, 195, 0.16);
-  --purple-border: rgba(142, 124, 195, 0.45);
+  /* Monogram (Contacts style) */
+  --monogram-a: #a5abb8;
+  --monogram-b: #848993;
 
-  /* Backwards-compatible aliases used by components */
-  --accent: var(--primary-strong);
-  --accent-hover: var(--primary-hover);
-  --accent-soft: var(--primary-soft);
-  --accent-border: var(--primary-border);
-  --blue: var(--purple-strong);
-  --blue-soft: var(--purple-soft);
-  --blue-border: var(--purple-border);
-  --amber: var(--orange-strong);
-  --amber-soft: var(--orange-soft);
-  --amber-border: var(--orange-border);
-
-  /* Code tokens */
-  --code-keyword: #8fafd6;
-  --code-variable: #bcb0ea;
-  --code-string: #63d391;
-  --code-property: #e8edf3;
-
-  /* Neutral "navy" tone (cards / icon tiles) */
-  --tone-navy-fill: #3d5470;
-  --tone-navy-text: #a9bad0;
-  --tone-navy-soft: rgba(143, 163, 191, 0.14);
-  --tone-navy-border: rgba(143, 163, 191, 0.38);
-
-  /* Misc. component roles */
-  --btn-secondary-bg: rgba(148, 163, 184, 0.06);
-  --selection-bg: rgba(69, 104, 168, 0.5);
-  --highlight-mark: rgba(143, 175, 214, 0.28);   /* text marker (hero status) */
-  --selection-fg: #ffffff;
-  --danger: #e0564a;
-  --danger-text: #f5a59c;
-  --danger-soft: rgba(224, 86, 74, 0.12);
-  --danger-border: rgba(224, 86, 74, 0.5);
-  --media-shadow: 0 0 15px 1px rgba(0, 0, 0, 0.45);
-  --hover-shadow: 0 0 12px rgba(0, 0, 0, 0.35);
-
-  /* Footer "fire" — charcoal with a blue-gray rim */
-  --footer-bg: var(--footer-charcoal);
-  --footer-rim: rgba(143, 163, 191, 0.38);
-  --footer-glow: rgba(143, 163, 191, 0.16);
-  --footer-heading: #ffffff;
-  --footer-link: #b4c0ce;
-  --footer-muted: #8d9aab;
-  --footer-mark-border: var(--primary);
-  --footer-mark-hover-bg: var(--primary-strong);
-  --footer-mark-hover-fg: #ffffff;
+  /* Focus */
+  --focus: rgba(0, 122, 255, 0.55);
 
   /* Shape */
-  --radius-sm: 3px;
-  --radius: 6px;
-  --radius-lg: 8px;
+  --radius-xs: 8px;
+  --radius-sm: 12px;
+  --radius: 18px;
+  --radius-lg: 24px;
+  --radius-xl: 32px;
+  --radius-pill: 980px;
 
-  /* Shadows — hairline + deep drop, so panels float above the stars */
-  --shadow-sm: 0 0 0 1px var(--border), 0 2px 6px rgba(0, 0, 0, 0.3);
-  --shadow: 0 0 0 1px var(--border), 0 12px 32px rgba(0, 0, 0, 0.38);
-  --shadow-lift: 0 0 0 1px rgba(143, 163, 191, 0.34), 0 18px 44px rgba(0, 0, 0, 0.5);
+  /* Motion — iOS-like curves */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-sheet: cubic-bezier(0.32, 0.72, 0, 1);
 
-  /* Focus ring: gap in the surface color, then blue */
-  --ring: 0 0 0 2px var(--ring-gap), 0 0 0 3px var(--primary);
+  /* Layout */
+  --content: 1160px;
+  --nav-h: 56px;
 
-  /* Type */
-  --font-sans: 'Montserrat', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  /* Type — SF Pro on Apple devices, Inter elsewhere */
+  --font: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', system-ui, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+  --font-display: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', system-ui, 'Segoe UI', Roboto, sans-serif;
+  --font-rounded: ui-rounded, 'SF Pro Rounded', -apple-system, BlinkMacSystemFont, 'Inter', system-ui, sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, monospace;
 }
 
 
 /* ---------------------------------------------------------
-   LIGHT THEME — daylight sky (#F3F6FA), white cards, navy text,
-   blue / navy / violet stars, deep-navy bubble footer.
-   Designed as the night sky's daytime counterpart, not an inversion:
-   same hues, deep navy becomes the ink instead of the backdrop.
+   DARK — macOS dark appearance
 --------------------------------------------------------- */
 
-:root[data-theme="light"] {
-  color-scheme: light;
+:root[data-theme="dark"] {
+  color-scheme: dark;
 
-  --space-deep: #f3f6fa;
-  --space-navy: #dde6f2;
+  --bg: #000000;
+  --bg-elevated: #1c1c1e;
+  --surface: rgba(28, 28, 30, 0.72);
+  --surface-strong: rgba(36, 36, 38, 0.9);
+  --surface-solid: #1c1c1e;
+  --fill: rgba(120, 120, 128, 0.26);
+  --fill-2: rgba(120, 120, 128, 0.16);
+  --separator: rgba(255, 255, 255, 0.1);
+  --separator-strong: rgba(255, 255, 255, 0.18);
 
-  --bg: #ffffff;
-  --bg-subtle: #f5f8fc;
-  --bg-muted: #e9eef5;
-  --bg-input: #ffffff;
-  --ink: #1b2735;
+  --label: #f5f5f7;
+  --label-2: #a1a1a6;
+  --label-3: #86868b;
 
-  --border: #dfe6ef;
-  --border-strong: #c2cddc;
+  --accent: #0a84ff;
+  --accent-text: #2997ff;
+  --accent-soft: rgba(10, 132, 255, 0.16);
+  --accent-soft-hover: rgba(10, 132, 255, 0.24);
 
-  /* Text — deep navy + neutral grays (AA on white) */
-  --navy: #1b2735;
-  --text: #1b2735;
-  --text-2: #445366;
-  --text-3: #5f6b7a;
-  --slate: #33465e;
+  --green: #30d158;
+  --green-text: #30d158;
+  --green-soft: rgba(48, 209, 88, 0.16);
+  --indigo-text: #7d7aff;
+  --indigo-soft: rgba(94, 92, 230, 0.2);
+  --danger: #ff453a;
+  --danger-text: #ff6961;
 
-  --green-text: #1e8449;
-  --green-soft: #eaf7ef;
-  --green-border: #a9dfbf;
+  --glass-bg: rgba(38, 38, 42, 0.58);
+  --glass-border: rgba(255, 255, 255, 0.1);
+  --glass-shadow: 0 10px 40px rgba(0, 0, 0, 0.55), 0 1px 3px rgba(0, 0, 0, 0.4);
+  --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.1), inset 0 -1px 0 rgba(0, 0, 0, 0.2);
+  --glass-sheen: linear-gradient(135deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0) 42%);
 
-  --primary: #4568a8;
-  --primary-text: #3a5a98;
-  --primary-soft: #e9eff8;
-  --primary-border: #b8c8e4;
+  --card-border: rgba(255, 255, 255, 0.08);
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-hover: 0 24px 56px rgba(0, 0, 0, 0.6);
+  --shadow-media: 0 12px 32px rgba(0, 0, 0, 0.55);
 
-  --orange: #3b82b6;
-  --orange-text: #23628f;
-  --orange-soft: #e7f1f9;
-  --orange-border: #b5d3ea;
+  --orb-1: rgba(10, 132, 255, 0.17);
+  --orb-2: rgba(94, 92, 230, 0.14);
+  --orb-3: rgba(100, 210, 255, 0.07);
 
-  --purple: #7a68b8;
-  --purple-text: #5b4a9e;
-  --purple-soft: #f1eefa;
-  --purple-border: #d3cbed;
+  --bubble-ai: #262628;
+  --bubble-ai-text: #f5f5f7;
 
-  --code-keyword: #3a5a98;
-  --code-variable: #5b4a9e;
-  --code-string: #1e8449;
-  --code-property: #1b2735;
+  --monogram-a: #6c707a;
+  --monogram-b: #4a4d55;
 
-  --tone-navy-fill: #1b2735;
-  --tone-navy-text: #1b2735;
-  --tone-navy-soft: #edf1f6;
-  --tone-navy-border: #c7d1de;
-
-  --shadow-sm: 0 0 0 1px rgba(27, 39, 53, 0.04), 0 1px 3px rgba(27, 39, 53, 0.08);
-  --shadow: 0 0 0 1px rgba(27, 39, 53, 0.04), 0 8px 24px rgba(27, 39, 53, 0.09);
-  --shadow-lift: 0 0 0 1px rgba(69, 104, 168, 0.16), 0 14px 34px rgba(27, 39, 53, 0.14);
-
-  --btn-secondary-bg: #ffffff;
-  --selection-bg: #cfdcf0;
-  --selection-fg: var(--navy);
-  --highlight-mark: rgba(69, 104, 168, 0.2);
-  --danger: #c0392b;
-  --danger-text: #922b21;
-  --danger-soft: #fdedec;
-  --danger-border: #e6b0aa;
-  --media-shadow: 0 0 15px 1px rgba(27, 39, 53, 0.16);
-  --hover-shadow: 0 0 12px rgba(27, 39, 53, 0.1);
-
-  /* Deep-navy gooey footer with a soft blue halo (white text = 14.6:1) */
-  --footer-bg: #1b2735;
-  --footer-rim: rgba(69, 104, 168, 0.45);
-  --footer-glow: rgba(69, 104, 168, 0.22);
-  --footer-heading: #ffffff;
-  --footer-link: #d5e0ee;
-  --footer-muted: #a9b9cd;
-  --footer-mark-border: #8fafd6;
-  --footer-mark-hover-bg: #8fafd6;
-  --footer-mark-hover-fg: #1b2735;
+  --focus: rgba(10, 132, 255, 0.65);
 }
+
 
 /* Theme switch: freeze transitions so the circular reveal is clean */
 .theme-switching,
@@ -246,8 +183,14 @@
 
 
 /* =========================================================
-   GLOBAL RESET
+   RESET + BASE
 ========================================================= */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
 
 html,
 body {
@@ -257,40 +200,56 @@ body {
   min-height: 100%;
 }
 
-/* Night sky fallback — app-star-field paints the gradient + stars */
 html {
-  background: var(--space-deep);
+  background: var(--bg);
   scroll-behavior: smooth;
+  scroll-padding-top: 88px;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
-  color: var(--text);
-  font-family: var(--font-sans);
-  font-size: 15px;
-  line-height: 1.6;
+  color: var(--label);
+  font-family: var(--font);
+  font-size: 16px;
+  line-height: 1.5;
+  letter-spacing: -0.011em;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
 }
 
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
+h1, h2, h3, h4, h5 {
+  margin: 0;
+  font-family: var(--font-display);
+  color: var(--label);
+}
+
+p {
+  margin: 0;
 }
 
 a {
-  color: var(--purple-text);
+  color: var(--accent-text);
+  text-decoration: none;
+}
+
+img,
+video {
+  max-width: 100%;
+}
+
+button {
+  font: inherit;
+  color: inherit;
 }
 
 :focus-visible {
-  outline: none;
-  box-shadow: var(--ring);
-  border-radius: var(--radius-sm);
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
 }
 
 ::selection {
-  background: var(--selection-bg);
-  color: var(--selection-fg);
+  background: var(--accent-soft-hover);
 }
 
 .sr-only {
@@ -307,280 +266,480 @@ a {
 
 
 /* =========================================================
-   CARD — the reference "fieldset"
+   SECTION SCAFFOLD
 ========================================================= */
 
-.card {
-  position: relative;
-  background: var(--bg);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow);
+.section {
+  width: 100%;
+  max-width: calc(var(--content) + 48px);
+  margin: 0 auto;
+  padding: clamp(88px, 11vw, 136px) 24px 0;
 }
 
-.card-hover {
-  transition:
-    box-shadow 0.25s ease,
-    transform 0.25s ease;
+.section-head {
+  max-width: 780px;
+  margin: 0 auto clamp(40px, 6vw, 64px);
+  text-align: center;
 }
 
-.card-hover:hover {
-  box-shadow: var(--shadow-lift);
-  transform: translateY(-2px);
-}
-
-/* Uppercase title + gray subtitle, as in the reference */
-.fs-title {
-  margin: 0;
-  color: var(--navy);
-  font-family: var(--font-sans);
-  font-size: 0.95rem;
+.eyebrow {
+  margin-bottom: 10px;
+  color: var(--accent-text);
+  font-size: 1.0625rem;
   font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  line-height: 1.35;
+  letter-spacing: -0.01em;
 }
 
-.fs-subtitle {
-  margin: 6px 0 0;
-  color: var(--text-3);
-  font-size: 0.85rem;
-  font-weight: 400;
+.section-title {
+  font-size: clamp(2.25rem, 5vw, 3.5rem);
+  font-weight: 700;
+  line-height: 1.07;
+  letter-spacing: -0.03em;
+}
+
+.section-lead {
+  max-width: 640px;
+  margin: 18px auto 0;
+  color: var(--label-2);
+  font-size: clamp(1.0625rem, 1.6vw, 1.25rem);
+  line-height: 1.45;
+  letter-spacing: -0.015em;
+}
+
+/* Small heading above a group of cards (Settings-style) */
+.group-label {
+  margin: 0 0 12px 4px;
+  color: var(--label-2);
+  font-family: var(--font);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
 }
 
 
 /* =========================================================
-   BUTTONS — flat, bold, with the white-gap ring on hover
+   SURFACES — cards and Liquid Glass
+========================================================= */
+
+.card {
+  position: relative;
+  background: var(--surface);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card), inset 0 0 0 1px var(--card-border);
+}
+
+.card-hover {
+  transition:
+    transform 0.5s var(--ease-out),
+    box-shadow 0.5s var(--ease-out);
+}
+
+@media (hover: hover) {
+  .card-hover:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-hover), inset 0 0 0 1px var(--card-border);
+  }
+}
+
+.glass {
+  position: relative;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-highlight), var(--glass-shadow);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  backdrop-filter: blur(24px) saturate(180%);
+}
+
+/* Specular sheen of Liquid Glass */
+.glass::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--glass-sheen);
+  pointer-events: none;
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass {
+    background: var(--surface-strong);
+  }
+}
+
+
+/* =========================================================
+   BUTTONS — pills
 ========================================================= */
 
 .btn {
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
 
-  min-height: 42px;
-  padding: 10px 20px;
+  min-height: 44px;
+  padding: 0 22px;
 
-  border: 1px solid transparent;
-  border-radius: var(--radius-sm);
+  border: 0;
+  border-radius: var(--radius-pill);
 
-  font-family: var(--font-sans);
-  font-size: 0.85rem;
-  font-weight: 700;
-  letter-spacing: 0.02em;
+  font-family: var(--font);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1;
   text-decoration: none;
   white-space: nowrap;
   cursor: pointer;
 
   transition:
-    box-shadow 0.2s ease,
-    background 0.2s ease,
-    color 0.2s ease;
+    background-color 0.25s ease,
+    color 0.25s ease,
+    transform 0.35s var(--ease-out),
+    box-shadow 0.35s var(--ease-out);
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn svg,
+.btn iconify-icon {
+  flex: 0 0 auto;
+  font-size: 1.05em;
 }
 
 .btn-primary {
-  background: var(--primary-strong);
-  color: #ffffff;
+  background: var(--accent-fill);
+  color: var(--label-on-accent);
+  box-shadow: 0 6px 18px rgba(0, 113, 227, 0.28);
 }
 
-.btn-primary:hover,
-.btn-primary:focus-visible {
-  background: var(--primary-strong);
-  box-shadow: 0 0 0 2px var(--ring-gap), 0 0 0 3px var(--primary);
+.btn-primary:hover {
+  background: var(--accent-fill-hover);
+  box-shadow: 0 10px 26px rgba(0, 113, 227, 0.34);
 }
 
-.btn-secondary {
-  background: var(--btn-secondary-bg);
-  border-color: var(--border-strong);
-  color: var(--navy);
+/* Tinted (iOS "tinted" button) */
+.btn-tinted {
+  background: var(--accent-soft);
+  color: var(--accent-text);
 }
 
-.btn-secondary:hover,
-.btn-secondary:focus-visible {
-  border-color: var(--slate);
-  background: rgba(148, 163, 184, 0.12);
-  box-shadow: 0 0 0 2px var(--ring-gap), 0 0 0 3px var(--slate);
+.btn-tinted:hover {
+  background: var(--accent-soft-hover);
+}
+
+/* Neutral gray fill */
+.btn-plain {
+  background: var(--fill);
+  color: var(--label);
+}
+
+.btn-plain:hover {
+  background: var(--separator-strong);
+}
+
+.btn-lg {
+  min-height: 50px;
+  padding: 0 28px;
+  font-size: 1.0625rem;
 }
 
 .btn-sm {
-  min-height: 32px;
-  padding: 6px 12px;
-  font-size: 0.75rem;
+  min-height: 34px;
+  padding: 0 14px;
+  font-size: 0.8125rem;
+  gap: 6px;
 }
 
-.btn:disabled {
-  background: var(--bg-muted);
-  border-color: var(--bg-muted);
-  color: var(--text-3);
+.btn:disabled,
+.btn[aria-disabled="true"] {
+  background: var(--fill);
+  color: var(--label-3);
   box-shadow: none;
   cursor: not-allowed;
+  transform: none;
 }
 
-
-/* =========================================================
-   STEP — numbered square from the reference progress bar
-========================================================= */
-
-.step {
+/* Round icon button */
+.icon-btn {
   display: inline-grid;
   place-items: center;
-
-  width: 22px;
-  height: 22px;
-  flex: 0 0 22px;
-
-  border-radius: var(--radius-sm);
-  background: var(--bg-subtle);
-  color: var(--text-2);
-  box-shadow: 0 0 0 1px var(--border-strong);
-
-  font-family: var(--font-sans);
-  font-size: 0.68rem;
-  font-weight: 600;
-  line-height: 1;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--fill-2);
+  color: var(--label);
+  cursor: pointer;
+  text-decoration: none;
+  transition: background-color 0.2s ease, transform 0.3s var(--ease-out);
 }
 
-.step.active {
-  background: var(--primary-strong);
-  color: #ffffff;
-  box-shadow: none;
+.icon-btn:hover {
+  background: var(--fill);
 }
 
-
-/* =========================================================
-   SECTION HEADER — sits directly on the night sky
-========================================================= */
-
-.section-header {
-  max-width: 720px;
-  margin: 0 auto 40px;
-  text-align: center;
+.icon-btn:active {
+  transform: scale(0.92);
 }
 
-.section-eyebrow {
+.icon-btn svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* Text link with an iOS chevron */
+.link-chevron {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  margin-bottom: 14px;
-
-  color: var(--navy);
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  gap: 2px;
+  color: var(--accent-text);
+  font-weight: 500;
 }
 
-.section-title {
-  margin: 0;
-  color: var(--navy);
-  font-family: var(--font-sans);
-  font-size: clamp(1.8rem, 3.4vw, 2.5rem);
-  font-weight: 700;
-  line-height: 1.2;
-  letter-spacing: -0.01em;
-}
-
-.section-description {
-  max-width: 600px;
-  margin: 12px auto 0;
-  color: var(--text-2);
-  font-size: 1rem;
-  line-height: 1.65;
-}
-
-@media (max-width: 600px) {
-  .section-header {
-    margin-bottom: 28px;
-  }
-
-  .section-description {
-    font-size: 0.94rem;
-  }
-}
-
-
-/* =========================================================
-   GROUP HEADING (inside sections)
-========================================================= */
-
-.group-heading {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin: 0 0 18px;
-}
-
-.group-heading h3 {
-  margin: 0;
-  color: var(--navy);
-  font-size: 0.85rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-}
-
-.group-heading::after {
+.link-chevron::after {
   content: "";
-  flex: 1;
-  height: 2px;
-  background: var(--border);
+  width: 7px;
+  height: 7px;
+  margin-left: 4px;
+  border-top: 1.6px solid currentColor;
+  border-right: 1.6px solid currentColor;
+  transform: rotate(45deg);
+  transition: transform 0.3s var(--ease-out);
+}
+
+.link-chevron:hover::after {
+  transform: translateX(3px) rotate(45deg);
+}
+
+.link-chevron:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 
 /* =========================================================
-   STATUS BADGES — small squared labels
+   CHIPS + BADGES
 ========================================================= */
 
-.status-badge {
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chip {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 3px 8px;
-
-  border-radius: var(--radius-sm);
-  background: var(--bg-muted);
-  color: var(--text-2);
-
-  font-family: var(--font-sans);
-  font-size: 0.64rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  line-height: 1.4;
+  min-height: 26px;
+  padding: 0 10px;
+  border-radius: var(--radius-pill);
+  background: var(--fill-2);
+  color: var(--label-2);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0;
   white-space: nowrap;
 }
 
-.status-badge.completed {
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 22px;
+  padding: 0 9px;
+  border-radius: var(--radius-pill);
+  background: var(--fill);
+  color: var(--label-2);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
+.badge::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.badge.completed {
   background: var(--green-soft);
   color: var(--green-text);
 }
 
-.status-badge.in-progress {
-  background: var(--orange-soft);
-  color: var(--orange-text);
-}
-
-.status-badge.learning {
-  background: var(--purple-soft);
-  color: var(--purple-text);
+.badge.learning,
+.badge.in-progress {
+  background: var(--indigo-soft);
+  color: var(--indigo-text);
 }
 
 
 /* =========================================================
-   TONES — per-card accent drawn from the reference palette
+   APP ICONS — iOS squircle tiles, one tone per item
 ========================================================= */
 
-/* --tone-strong is a FILL (white icon on it); --tone-text is for text on dark */
-.tone-green  { --tone: var(--green);   --tone-strong: var(--green-strong);   --tone-text: var(--green-text);   --tone-soft: var(--green-soft);   --tone-border: var(--green-border); }
-.tone-blue   { --tone: var(--primary); --tone-strong: var(--primary-strong); --tone-text: var(--primary-text); --tone-soft: var(--primary-soft); --tone-border: var(--primary-border); }
-.tone-sky    { --tone: var(--orange);  --tone-strong: var(--orange-strong);  --tone-text: var(--orange-text);  --tone-soft: var(--orange-soft);  --tone-border: var(--orange-border); }
-.tone-purple { --tone: var(--purple);  --tone-strong: var(--purple-strong);  --tone-text: var(--purple-text);  --tone-soft: var(--purple-soft);  --tone-border: var(--purple-border); }
-.tone-navy   { --tone: var(--slate);   --tone-strong: var(--tone-navy-fill); --tone-text: var(--tone-navy-text); --tone-soft: var(--tone-navy-soft); --tone-border: var(--tone-navy-border); }
+.app-icon {
+  --size: 48px;
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 var(--size);
+  width: var(--size);
+  height: var(--size);
+  border-radius: calc(var(--size) * 0.2237);
+  background: linear-gradient(180deg, var(--tone-a), var(--tone-b));
+  color: #ffffff;
+  font-size: calc(var(--size) * 0.5);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.12),
+    0 4px 12px color-mix(in srgb, var(--tone-b) 30%, transparent);
+}
+
+.app-icon iconify-icon,
+.app-icon svg {
+  width: 1em;
+  height: 1em;
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.15));
+}
+
+.tone-blue   { --tone-a: #4ba3ff; --tone-b: #0062d6; --tone-text: #0066cc; --tone-soft: rgba(0, 122, 255, 0.1); }
+.tone-sky    { --tone-a: #6ad4fb; --tone-b: #1696d2; --tone-text: #0b76a8; --tone-soft: rgba(50, 173, 230, 0.12); }
+.tone-purple { --tone-a: #8b89f5; --tone-b: #4a48c8; --tone-text: #5856d6; --tone-soft: rgba(88, 86, 214, 0.11); }
+.tone-navy   { --tone-a: #8e8e93; --tone-b: #3a3a3c; --tone-text: #48484a; --tone-soft: rgba(120, 120, 128, 0.12); }
+.tone-green  { --tone-a: #5ee07a; --tone-b: #23a043; --tone-text: #1e7b34; --tone-soft: rgba(52, 199, 89, 0.13); }
+
+:root[data-theme="dark"] .tone-blue   { --tone-text: #409cff; --tone-soft: rgba(10, 132, 255, 0.18); }
+:root[data-theme="dark"] .tone-sky    { --tone-text: #64d2ff; --tone-soft: rgba(100, 210, 255, 0.14); }
+:root[data-theme="dark"] .tone-purple { --tone-text: #7d7aff; --tone-soft: rgba(94, 92, 230, 0.2); }
+:root[data-theme="dark"] .tone-navy   { --tone-a: #7c7c80; --tone-b: #48484a; --tone-text: #aeaeb2; --tone-soft: rgba(120, 120, 128, 0.22); }
+:root[data-theme="dark"] .tone-green  { --tone-text: #30d158; --tone-soft: rgba(48, 209, 88, 0.16); }
 
 
 /* =========================================================
-   REDUCED MOTION
+   SETTINGS LIST — inset grouped rows (iOS Settings)
 ========================================================= */
+
+.settings-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow: hidden;
+}
+
+.settings-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 60px;
+  padding: 12px 16px;
+  color: var(--label);
+  text-decoration: none;
+  transition: background-color 0.2s ease;
+}
+
+/* Hairline that starts after the icon, as in iOS */
+.settings-list > li + li .settings-row::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 62px;
+  height: 1px;
+  background: var(--separator);
+}
+
+a.settings-row:hover {
+  background: var(--fill-2);
+}
+
+.settings-row .app-icon {
+  --size: 32px;
+}
+
+.settings-text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.settings-title {
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.settings-sub {
+  color: var(--label-2);
+  font-size: 0.8125rem;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.settings-trail {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--label-3);
+  font-size: 0.8125rem;
+}
+
+.chevron {
+  width: 8px;
+  height: 8px;
+  margin-right: 3px;
+  border-top: 2px solid var(--label-3);
+  border-right: 2px solid var(--label-3);
+  transform: rotate(45deg);
+  opacity: 0.7;
+}
+
+
+/* =========================================================
+   MOTION
+   .reveal          — transition target (directive appReveal)
+   .reveal-pending  — set only on elements below the fold, so content
+                      is never hidden before hydration or without JS
+========================================================= */
+
+.reveal {
+  transition:
+    opacity 0.9s var(--ease-out),
+    transform 0.9s var(--ease-out);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.reveal.reveal-pending {
+  opacity: 0;
+  transform: translateY(28px) scale(0.985);
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
 
 @media (prefers-reduced-motion: reduce) {
   html {
@@ -593,5 +752,11 @@ a {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+  }
+
+  .reveal.reveal-pending {
+    opacity: 1;
+    transform: none;
   }
 }

@@ -1,539 +1,314 @@
 :host {
-  display: block;
+  display: contents;
 }
 
 
-/* =========================================
-   NAVBAR — white card holding a vertical
-   progress stepper (desktop / tablet)
-   ========================================= */
+/* =========================================================
+   TOP BAR — floating Liquid Glass capsule
+========================================================= */
 
-.navbar {
+.nav-shell {
   position: fixed;
-  top: 50%;
-  left: 24px;
-  transform: translateY(-50%);
-  z-index: 1000;
-
-  width: 72px;
-  padding: 16px 8px 14px;
-
+  top: 14px;
+  left: 0;
+  right: 0;
+  z-index: 100;
   display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 18px;
+  justify-content: center;
+  padding: 0 16px;
+  pointer-events: none;
+}
 
-  background: var(--bg);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow);
+.nav-bar {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: var(--nav-h);
+  padding: 0 8px;
+  border-radius: var(--radius-pill);
+  transition: background-color 0.4s ease, box-shadow 0.4s ease;
+}
+
+.nav-bar.scrolled {
+  background: var(--surface-strong);
 }
 
 
-/* =========================================
-   LOGO
-   ========================================= */
-
-.nav-logo {
-  display: grid;
-  place-items: center;
-
-  width: 40px;
+/* Monogram + name */
+.nav-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
   height: 40px;
-
-  border-radius: var(--radius-sm);
-  background: var(--ink);
-  color: #ffffff;
-
-  font-size: 0.8rem;
-  font-weight: 700;
-  letter-spacing: 0.04em;
+  padding: 0 12px 0 4px;
+  border-radius: var(--radius-pill);
+  color: var(--label);
   text-decoration: none;
+  transition: background-color 0.2s ease;
 }
 
-
-/* =========================================
-   STEPS
-   ========================================= */
-
-.nav-steps {
-  --progress: 0;
-
-  position: relative;
-
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 16px;
-
-  margin: 0;
-  padding: 0;
-  list-style: none;
+.nav-brand:hover {
+  background: var(--fill-2);
 }
 
-/* Track (gray) + fill (green), from first to last square */
-.nav-steps::before,
-.nav-steps::after {
-  content: "";
-  position: absolute;
-  left: 50%;
-  top: 11px;
-  width: 2px;
-  transform: translateX(-50%);
-  border-radius: 2px;
-}
-
-.nav-steps::before {
-  bottom: 30px;
-  background: var(--border);
-}
-
-.nav-steps::after {
-  height: calc((100% - 41px) * var(--progress));
-  max-height: calc(100% - 41px);
-  background: var(--primary-strong);
-  transition: height 0.35s ease;
-}
-
-.nav-steps li {
-  position: relative;
-  z-index: 1;
-}
-
-.nav-step {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 4px;
-
-  color: var(--text-3);
-  text-decoration: none;
-}
-
-.step-box {
+.brand-mark {
   display: grid;
   place-items: center;
-
-  width: 22px;
-  height: 22px;
-
-  border-radius: var(--radius-sm);
-  background: var(--bg-subtle);
-  box-shadow: 0 0 0 1px var(--border-strong);
-  color: var(--text-2);
-
-  font-size: 0.68rem;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: linear-gradient(180deg, var(--monogram-a), var(--monogram-b));
+  color: #ffffff;
+  font-family: var(--font-rounded);
+  font-size: 0.8125rem;
   font-weight: 600;
-
-  transition:
-    background 0.25s ease,
-    color 0.25s ease,
-    box-shadow 0.25s ease;
+  letter-spacing: 0.02em;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3);
 }
 
-.nav-label {
-  padding: 0 3px;
-  background: var(--bg);
-
-  font-size: 0.56rem;
+.brand-name {
+  font-size: 0.875rem;
   font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  letter-spacing: -0.015em;
   white-space: nowrap;
 }
 
-.nav-step:hover .step-box {
-  box-shadow: 0 0 0 2px var(--ring-gap), 0 0 0 3px var(--slate);
-}
 
-.nav-step:hover {
-  color: var(--navy);
-}
-
-/* Reached steps = green, like the reference */
-.nav-step.done .step-box {
-  background: var(--primary-strong);
-  color: #ffffff;
-  box-shadow: none;
-}
-
-.nav-step.current {
-  color: var(--navy);
-}
-
-.nav-step.current .step-box {
-  box-shadow: 0 0 0 2px var(--ring-gap), 0 0 0 3px var(--primary-strong);
-}
-
-
-/* =========================================
-   AI CHAT (separate route)
-   ========================================= */
-
-.nav-chat {
+/* Section links + sliding pill */
+.nav-links {
+  position: relative;
   display: flex;
-  flex-direction: column;
   align-items: center;
-  gap: 3px;
-
-  padding-top: 14px;
-  width: 100%;
-
-  border-top: 1px solid var(--border);
-  color: var(--purple-text);
-  text-decoration: none;
+  margin: 0;
+  padding: 0 4px;
+  list-style: none;
+  border-left: 1px solid var(--separator);
+  border-right: 1px solid var(--separator);
 }
 
-.nav-chat iconify-icon {
-  display: grid;
-  place-items: center;
-  width: 30px;
-  height: 30px;
-  border-radius: var(--radius-sm);
-  background: var(--purple-soft);
-  font-size: 1.05rem;
-  transition: box-shadow 0.2s ease;
+.nav-pill {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  height: 38px;
+  margin-top: -19px;
+  border-radius: var(--radius-pill);
+  background: var(--fill);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  transition:
+    transform 0.55s var(--ease-sheet),
+    width 0.55s var(--ease-sheet);
 }
 
-.nav-chat:hover iconify-icon,
-.nav-chat.current iconify-icon {
-  box-shadow: 0 0 0 2px var(--ring-gap), 0 0 0 3px var(--purple-strong);
-}
-
-
-/* =========================================
-   THEME SWITCH — sun / moon pill
-   Track: sun hint on the left, moon hint on the right.
-   Knob: slides right + crescent moon in dark (default),
-         slides left + sun with rays in light.
-   ========================================= */
-
-.nav-theme {
+.nav-link {
+  position: relative;
+  z-index: 1;
   display: flex;
-  flex-direction: column;
+  align-items: center;
+  height: 38px;
+  padding: 0 14px;
+  border-radius: var(--radius-pill);
+  color: var(--label-2);
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 0.25s ease;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: var(--label);
+}
+
+
+/* Ask AI + theme */
+.nav-actions {
+  display: flex;
   align-items: center;
   gap: 4px;
-
-  margin: 0;
-  padding: 0;
-  border: 0;
-  background: none;
-
-  color: var(--text-3);
-  font: inherit;
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
+  padding-left: 2px;
 }
 
-.nav-theme:focus-visible {
-  box-shadow: none;
+.nav-ask {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 38px;
+  padding: 0 14px;
+  border-radius: var(--radius-pill);
+  background: var(--accent-soft);
+  color: var(--accent-text);
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, transform 0.3s var(--ease-out);
+}
+
+.nav-ask:hover {
+  background: var(--accent-soft-hover);
+}
+
+.nav-ask:active,
+.nav-theme:active {
+  transform: scale(0.94);
+}
+
+.nav-ask.active {
+  background: var(--accent-fill);
+  color: #ffffff;
+}
+
+.nav-ask app-glyph {
+  font-size: 1rem;
+}
+
+.nav-theme {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--label);
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.3s var(--ease-out);
 }
 
 .nav-theme:hover {
-  color: var(--navy);
-}
-
-.theme-switch {
-  --switch-w: 54px;
-  --switch-h: 28px;
-  --switch-pad: 3px;
-  --thumb: calc(var(--switch-h) - 2 * var(--switch-pad));
-
-  position: relative;
-  display: block;
-  width: var(--switch-w);
-  height: var(--switch-h);
-  flex: 0 0 auto;
-
-  border-radius: 999px;
-  /* Night track: deep navy sky with two tiny stars */
-  background:
-    radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.7) 0 0.6px, transparent 1.2px),
-    radial-gradient(circle at 22% 72%, rgba(255, 255, 255, 0.5) 0 0.5px, transparent 1px),
-    linear-gradient(135deg, #1b2735 0%, #2a3a63 100%);
-  box-shadow:
-    inset 0 1px 3px rgba(0, 0, 0, 0.45),
-    0 0 0 1px var(--border-strong);
-
-  transition:
-    background 0.4s ease,
-    box-shadow 0.2s ease;
-}
-
-.nav-theme:focus-visible .theme-switch {
-  box-shadow:
-    inset 0 1px 3px rgba(0, 0, 0, 0.45),
-    0 0 0 2px var(--ring-gap),
-    0 0 0 3px var(--primary);
-}
-
-/* Hover ring only on devices that really hover (no sticky ring after a tap) */
-@media (hover: hover) {
-  .nav-theme:hover .theme-switch {
-    box-shadow:
-      inset 0 1px 3px rgba(0, 0, 0, 0.45),
-      0 0 0 2px var(--ring-gap),
-      0 0 0 3px var(--primary);
-  }
-
-  :host-context([data-theme="light"]) .nav-theme:hover .theme-switch {
-    box-shadow:
-      inset 0 1px 3px rgba(27, 39, 53, 0.18),
-      0 0 0 2px var(--ring-gap),
-      0 0 0 3px var(--primary);
-  }
-}
-
-.track-icon {
-  position: absolute;
-  top: 50%;
-  width: 13px;
-  height: 13px;
-  transform: translateY(-50%);
-  transition: opacity 0.3s ease, color 0.3s ease;
-}
-
-.track-sun {
-  left: 7px;
-  color: #f2c14e;
-  opacity: 0.75;
-}
-
-.track-moon {
-  right: 7px;
-  color: #c8d6ec;
-  opacity: 0.35;
-}
-
-.switch-thumb {
-  position: absolute;
-  top: var(--switch-pad);
-  left: var(--switch-pad);
-  z-index: 1;
-
-  display: grid;
-  place-items: center;
-  width: var(--thumb);
-  height: var(--thumb);
-
-  border-radius: 50%;
-  background: linear-gradient(145deg, #3b4f78 0%, #24324d 100%);
-  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.12);
-  color: #e8edf8;
-
-  /* Dark (default): knob on the moon side */
-  transform: translateX(calc(var(--switch-w) - var(--thumb) - 2 * var(--switch-pad)));
-
-  transition:
-    transform 0.45s cubic-bezier(0.5, 1.35, 0.45, 1),
-    background 0.4s ease,
-    color 0.4s ease;
+  background: var(--fill-2);
 }
 
 .theme-icon {
-  width: 14px;
-  height: 14px;
-  overflow: visible;
+  grid-area: 1 / 1;
+  display: grid;
+  font-size: 1.15rem;
+  transition: opacity 0.35s ease, transform 0.5s var(--ease-out);
 }
 
-.sun-core,
-.sun-rays {
-  transform-box: fill-box;
-  transform-origin: center;
-  transition:
-    transform 0.5s cubic-bezier(0.5, 1.4, 0.4, 1),
-    opacity 0.3s ease;
-}
-
-.moon-cut {
-  transition: transform 0.45s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-/* Dark = moon: big disc with a bite, rays hidden */
-.sun-core {
-  transform: scale(1.75);
-}
-
-.sun-rays {
+/* Show the icon of the theme you would switch TO */
+.icon-sun {
   opacity: 0;
-  transform: rotate(-60deg) scale(0.5);
+  transform: rotate(-90deg) scale(0.6);
 }
 
-.label-light {
-  display: none;
-}
-
-/* ---- Light = sun: day-sky track, knob slides left, sun with rays ---- */
-
-:host-context([data-theme="light"]) .theme-switch {
-  background: linear-gradient(135deg, #cfe0f5 0%, #8fafd6 100%);
-  box-shadow:
-    inset 0 1px 3px rgba(27, 39, 53, 0.18),
-    0 0 0 1px var(--border-strong);
-}
-
-:host-context([data-theme="light"]) .nav-theme:focus-visible .theme-switch {
-  box-shadow:
-    inset 0 1px 3px rgba(27, 39, 53, 0.18),
-    0 0 0 2px var(--ring-gap),
-    0 0 0 3px var(--primary);
-}
-
-:host-context([data-theme="light"]) .track-sun {
-  opacity: 0;
-}
-
-:host-context([data-theme="light"]) .track-moon {
-  color: #1b2735;
-  opacity: 0.55;
-}
-
-:host-context([data-theme="light"]) .switch-thumb {
-  transform: translateX(0);
-  background: linear-gradient(145deg, #ffffff 0%, #f3f6fa 100%);
-  box-shadow: 0 2px 5px rgba(27, 39, 53, 0.25);
-  color: #e9a92e;
-}
-
-:host-context([data-theme="light"]) .sun-core {
-  transform: scale(1);
-}
-
-:host-context([data-theme="light"]) .moon-cut {
-  transform: translate(9px, -9px);
-}
-
-:host-context([data-theme="light"]) .sun-rays {
+:host-context([data-theme="dark"]) .icon-sun {
   opacity: 1;
-  transform: rotate(0deg) scale(1);
+  transform: none;
 }
 
-:host-context([data-theme="light"]) .label-dark {
+:host-context([data-theme="dark"]) .icon-moon {
+  opacity: 0;
+  transform: rotate(90deg) scale(0.6);
+}
+
+
+/* =========================================================
+   PHONE TAB BAR — floating, iOS style
+========================================================= */
+
+.tab-bar {
   display: none;
 }
 
-:host-context([data-theme="light"]) .label-light {
-  display: inline;
-}
-
-
-/* =========================================
-   MOBILE — horizontal stepper at the bottom
-   ========================================= */
-
-@media (max-width: 700px) {
-
-  .navbar {
-    top: auto;
-    left: 50%;
-    bottom: calc(14px + env(safe-area-inset-bottom));
-    transform: translateX(-50%);
-
-    width: calc(100vw - 24px);
-    max-width: 420px;
-    padding: 10px 12px 8px;
-
-    flex-direction: row;
-    align-items: flex-start;
-    gap: 10px;
-  }
-
-  .nav-logo {
+@media (max-width: 1080px) {
+  .brand-name {
     display: none;
   }
 
-  .nav-steps {
-    flex: 1;
-    flex-direction: row;
-    justify-content: space-between;
-    gap: 0;
-  }
-
-  .nav-steps::before,
-  .nav-steps::after {
-    left: 22px;
-    top: 10px;
-    width: auto;
-    height: 2px;
-    transform: none;
-  }
-
-  .nav-steps::before {
-    right: 22px;
-    bottom: auto;
-  }
-
-  .nav-steps::after {
-    height: 2px;
-    max-height: none;
-    width: calc((100% - 44px) * var(--progress));
-    transition: width 0.35s ease;
-  }
-
-  .nav-steps li {
-    width: 44px;
-    display: flex;
-    justify-content: center;
-  }
-
-  .nav-label {
-    font-size: 0.52rem;
-    letter-spacing: 0.03em;
-    padding: 0;
-  }
-
-  .nav-chat {
-    width: auto;
-    padding: 0 0 0 10px;
-    border-top: 0;
-    border-left: 1px solid var(--border);
-  }
-
-  .nav-chat iconify-icon {
-    width: 22px;
-    height: 22px;
-    font-size: 0.9rem;
-  }
-
-  .nav-theme {
-    padding-left: 10px;
-    border-left: 1px solid var(--border);
-  }
-
-  .theme-switch {
-    --switch-w: 42px;
-    --switch-h: 22px;
-    --switch-pad: 2px;
-  }
-
-  .track-icon {
-    width: 10px;
-    height: 10px;
-  }
-
-  .track-sun {
-    left: 5px;
-  }
-
-  .track-moon {
-    right: 5px;
-  }
-
-  .theme-icon {
-    width: 11px;
-    height: 11px;
+  .nav-brand {
+    padding-right: 4px;
   }
 }
 
+@media (max-width: 860px) {
+  .nav-shell {
+    top: 10px;
+    padding: 0 12px;
+  }
 
-@media (prefers-reduced-motion: reduce) {
-  .nav-steps::after,
-  .step-box,
-  .sun-core,
-  .sun-rays,
-  .moon-cut,
-  .theme-switch,
-  .switch-thumb,
-  .track-icon {
-    transition: none !important;
+  .nav-bar {
+    width: 100%;
+    justify-content: space-between;
+    height: 52px;
+  }
+
+  .brand-name {
+    display: inline;
+  }
+
+  .nav-links {
+    display: none;
+  }
+
+  .tab-bar {
+    position: fixed;
+    z-index: 100;
+    left: 12px;
+    right: 12px;
+    bottom: calc(12px + env(safe-area-inset-bottom));
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    height: 64px;
+    padding: 6px;
+    border-radius: 32px;
+  }
+
+  .tab {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    min-width: 0;
+    border-radius: 26px;
+    color: var(--label-2);
+    font-size: 0.625rem;
+    font-weight: 500;
+    letter-spacing: 0;
+    text-decoration: none;
+    transition: color 0.25s ease, background-color 0.35s var(--ease-out);
+  }
+
+  .tab app-glyph {
+    font-size: 1.35rem;
+    transition: transform 0.4s var(--ease-out);
+  }
+
+  .tab span {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .tab.active {
+    background: var(--fill);
+    color: var(--accent-text);
+  }
+
+  .tab.active app-glyph {
+    transform: translateY(-1px) scale(1.06);
+  }
+}
+
+@media (max-width: 400px) {
+  .ask-label,
+  .brand-name {
+    display: none;
+  }
+
+  .nav-ask {
+    width: 38px;
+    padding: 0;
+    justify-content: center;
   }
 }

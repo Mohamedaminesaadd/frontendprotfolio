@@ -1,178 +1,136 @@
 :host {
   display: block;
-  width: 100%;
 }
 
-.contact-section {
-  width: 100%;
-  max-width: 1180px;
-  margin: 0 auto;
-  padding: 56px 40px 0;
-  box-sizing: border-box;
-}
-
-.contact-container {
-  max-width: 980px;
-  margin: 0 auto;
-
+.contact-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 24px;
-  align-items: stretch;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: 32px;
+  align-items: start;
+  max-width: 1040px;
+  margin: 0 auto;
 }
 
-.card-head {
-  margin-bottom: 22px;
-  text-align: center;
+.contact-side .settings-list {
+  border-radius: var(--radius-lg);
 }
 
-
-/* =========================================================
-   CONTACT DETAILS
-========================================================= */
-
-.contact-info,
-.contact-form-card {
-  padding: 28px 30px;
-}
-
-.contact-list {
+.contact-ctas {
   display: flex;
-  flex-direction: column;
+  flex-wrap: wrap;
   gap: 12px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
+  margin-top: 24px;
 }
 
-.contact-list li {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  padding: 12px 14px;
-
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-}
-
-.contact-icon {
-  display: grid;
-  place-items: center;
-  width: 38px;
-  height: 38px;
-  flex: 0 0 38px;
-
-  border-radius: var(--radius-sm);
-  background: var(--tone-soft);
-  color: var(--tone-text);
-  font-size: 1.2rem;
-}
-
-.contact-text {
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-}
-
-.info-label {
-  color: var(--text-3);
-  font-size: 0.62rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-}
-
-.info-value {
-  color: var(--navy);
-  font-size: 0.88rem;
-  font-weight: 600;
-  overflow-wrap: anywhere;
-  text-decoration: none;
-}
-
-.info-value:hover {
-  color: var(--primary-text);
-  text-decoration: underline;
+.contact-ctas .btn {
+  flex: 1 1 auto;
 }
 
 
 /* =========================================================
-   FORM — the reference inputs + action button
+   FORM — iOS inset grouped fields
 ========================================================= */
 
-form {
+.contact-form {
   display: flex;
   flex-direction: column;
-  align-items: stretch;
+  gap: 20px;
+  padding: clamp(22px, 3vw, 30px);
+  border-radius: var(--radius-xl);
 }
 
-form input,
-form textarea {
+.form-title {
+  font-size: 1.375rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+.form-note {
+  margin-top: 4px;
+  color: var(--label-2);
+  font-size: 0.875rem;
+}
+
+.field-group {
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--fill-2);
+  box-shadow: inset 0 0 0 1px var(--separator);
+}
+
+.field {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  padding: 0 16px;
+  transition: background-color 0.2s ease;
+}
+
+.field + .field::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 16px;
+  right: 0;
+  height: 1px;
+  background: var(--separator);
+}
+
+.field:focus-within {
+  background: var(--accent-soft);
+}
+
+.field-label {
+  flex: 0 0 74px;
+  color: var(--label);
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+
+.field-message {
+  flex-direction: column;
+  gap: 0;
+  padding-top: 14px;
+}
+
+.field input,
+.field textarea {
+  flex: 1;
   width: 100%;
-  box-sizing: border-box;
-  margin-bottom: 10px;
-  padding: 15px;
-
-  border: 1px solid var(--border-strong);
-  border-radius: var(--radius-sm);
-  background: var(--bg-input);
-  color: var(--navy);
-
-  font-family: var(--font-sans);
-  font-size: 0.85rem;
-  line-height: 1.5;
-
-  outline: none;
-  transition:
-    border-color 0.2s ease,
-    box-shadow 0.2s ease;
+  min-width: 0;
+  padding: 15px 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--label);
+  font-family: var(--font);
+  font-size: 0.9375rem;
 }
 
-form textarea {
-  min-height: 130px;
+.field textarea {
+  min-height: 132px;
+  padding-top: 8px;
   resize: vertical;
+  line-height: 1.5;
 }
 
-form input::placeholder,
-form textarea::placeholder {
-  color: var(--text-3);
+.field input::placeholder,
+.field textarea::placeholder {
+  color: var(--label-3);
 }
 
-form input:focus,
-form textarea:focus {
-  border-color: var(--primary-text);
-  box-shadow: 0 0 0 3px var(--primary-soft);
+.field input:focus-visible,
+.field textarea:focus-visible {
+  outline: none;
 }
 
 .submit-button {
-  align-self: center;
-  min-width: 140px;
-  margin-top: 10px;
+  width: 100%;
 }
-
-
-/* =========================================================
-   RESPONSIVE
-========================================================= */
 
 @media (max-width: 900px) {
-  .contact-section {
-    padding: 72px 24px 28px;
-  }
-
-  .contact-container {
-    max-width: 560px;
+  .contact-grid {
     grid-template-columns: 1fr;
-  }
-}
-
-@media (max-width: 600px) {
-  .contact-section {
-    padding: 48px 12px 24px;
-  }
-
-  .contact-info,
-  .contact-form-card {
-    padding: 22px 16px;
   }
 }
