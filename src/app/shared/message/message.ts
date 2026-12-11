@@ -6,6 +6,7 @@ import {
 import { CommonModule } from '@angular/common';
 
 import { Message } from '../../models/chat.model';
+import { renderMarkdown } from './markdown';
 
 
 @Component({
@@ -21,7 +22,19 @@ import { Message } from '../../models/chat.model';
 })
 export class MessageComponent {
 
+  private _message!: Message;
+
+  /** Assistant answers rendered from Markdown (escaped, then sanitized by Angular). */
+  html = '';
+
   @Input()
-  message!: Message;
+  set message(value: Message) {
+    this._message = value;
+    this.html = value?.sender === 'ai' ? renderMarkdown(value.content ?? '') : '';
+  }
+
+  get message(): Message {
+    return this._message;
+  }
 
 }

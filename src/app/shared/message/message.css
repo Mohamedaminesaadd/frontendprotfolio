@@ -43,6 +43,11 @@
   border-bottom-left-radius: 6px;
 }
 
+/* Markdown answers: block layout instead of pre-wrap (styles in styles.css) */
+.message-bubble.rich {
+  white-space: normal;
+}
+
 .user-message .message-bubble {
   border-bottom-right-radius: 6px;
   background: var(--bubble-user);

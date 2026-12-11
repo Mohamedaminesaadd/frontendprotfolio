@@ -712,6 +712,82 @@ a.settings-row:hover {
 
 
 /* =========================================================
+   CHAT MARKDOWN
+   Global on purpose: assistant answers are inserted with [innerHTML]
+   (shared/message), which Angular's scoped component styles don't reach.
+========================================================= */
+
+.md-content > * {
+  margin: 0;
+}
+
+.md-content > * + * {
+  margin-top: 0.55em;
+}
+
+.md-content .md-heading {
+  margin-top: 0.9em;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+.md-content > .md-heading:first-child {
+  margin-top: 0;
+}
+
+.md-content ul,
+.md-content ol {
+  padding-left: 1.25em;
+}
+
+.md-content li + li {
+  margin-top: 0.25em;
+}
+
+.md-content li::marker {
+  color: var(--label-3);
+}
+
+.md-content strong {
+  font-weight: 600;
+}
+
+.md-content a {
+  color: var(--accent-text);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+
+.md-content code {
+  padding: 0.1em 0.35em;
+  border-radius: 6px;
+  background: var(--fill);
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+}
+
+.md-content pre {
+  overflow-x: auto;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--fill);
+}
+
+.md-content pre code {
+  padding: 0;
+  background: none;
+}
+
+.md-content hr {
+  height: 1px;
+  border: 0;
+  background: var(--separator-strong);
+}
+
+
+/* =========================================================
    MOTION
    .reveal          — transition target (directive appReveal)
    .reveal-pending  — set only on elements below the fold, so content
